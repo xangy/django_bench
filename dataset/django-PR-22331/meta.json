@@ -26,18 +26,18 @@
       "docs/topics/signals.txt"
     ]
   },
-  "collected_at": "2026-12-17T09:14:51+00:00",
+  "collected_at": "2026-12-17T19:56:27+00:00",
   "validation": {
-    "validated_at": "2026-12-17T15:36:44+00:00",
+    "validated_at": "2026-12-17T20:10:52+00:00",
     "database": "sqlite",
     "test_labels": [
       "signals.tests"
     ],
     "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
     "run_seconds": {
-      "before": 2.6,
-      "after": 2.5,
-      "after2": 2.2
+      "before": 2.8,
+      "after": 2.9,
+      "after2": 2.4
     },
     "counts": {
       "before": {
@@ -71,6 +71,6 @@
     "status": "closed",
     "resolution": "fixed",
     "version": "6.1",
-    "fetched_at": "2026-12-17T09:48:23+00:00"
+    "fetched_at": "2026-12-17T20:27:08+00:00"
   }
 }

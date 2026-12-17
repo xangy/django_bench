@@ -26,18 +26,18 @@
       "docs/releases/6.2.txt"
     ]
   },
-  "collected_at": "2026-12-17T09:14:36+00:00",
+  "collected_at": "2026-12-17T19:56:14+00:00",
   "validation": {
-    "validated_at": "2026-12-17T15:36:32+00:00",
+    "validated_at": "2026-12-17T20:10:39+00:00",
     "database": "sqlite",
     "test_labels": [
       "humanize_tests.tests"
     ],
     "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
     "run_seconds": {
-      "before": 1.9,
-      "after": 1.7,
-      "after2": 1.6
+      "before": 2.0,
+      "after": 2.4,
+      "after2": 1.8
     },
     "counts": {
       "before": {
@@ -71,6 +71,6 @@
     "status": "closed",
     "resolution": "fixed",
     "version": "dev",
-    "fetched_at": "2026-12-17T09:48:22+00:00"
+    "fetched_at": "2026-12-17T20:27:04+00:00"
   }
 }

@@ -222,6 +222,8 @@ def write_instance(out_dir: Path, instance: dict, meta: dict) -> Path:
 @dataclass
 class Report:
     since: str
+    until: str | None = None
+    limit: int | None = None
     accepted: list[int] = field(default_factory=list)
     already_present: list[int] = field(default_factory=list)
     skipped: list[dict] = field(default_factory=list)
@@ -233,6 +235,8 @@ class Report:
             reasons[s["reason"]] = reasons.get(s["reason"], 0) + 1
         return {
             "since": self.since,
+            "until": self.until,
+            "limit": self.limit,
             "accepted": len(self.accepted),
             "already_present": len(self.already_present),
             "skipped": len(self.skipped),
@@ -241,8 +245,8 @@ class Report:
         }
 
 
-def collect_merged_prs(gh: GitHub, since: datetime) -> list[dict]:
-    """Merged PRs into main with merged_at >= since, newest merge first.
+def collect_merged_prs(gh: GitHub, since: datetime, until: datetime | None = None) -> list[dict]:
+    """Merged PRs into main with since <= merged_at < until, newest merge first.
 
     The list endpoint is sorted by `updated_at` desc. Since a PR's updated_at
     is never earlier than its merged_at, crawling can stop at the first PR
@@ -255,6 +259,7 @@ def collect_merged_prs(gh: GitHub, since: datetime) -> list[dict]:
         if (
             pr.get("merged_at")
             and parse_ts(pr["merged_at"]) >= since
+            and (until is None or parse_ts(pr["merged_at"]) < until)
             and pr["base"]["ref"] == BRANCH
         ):
             merged.append(pr)
@@ -269,13 +274,16 @@ def run(
     since: datetime,
     limit: int | None = None,
     force: bool = False,
+    until: datetime | None = None,
 ) -> Report:
     out_dir.mkdir(parents=True, exist_ok=True)
     repo = GitRepo.ensure(repo_path, REPO_URL, BRANCH)
-    report = Report(since=since.isoformat())
+    report = Report(since=since.isoformat(), until=until.isoformat() if until else None,
+                    limit=limit)
 
-    prs = collect_merged_prs(gh, since)
-    log.info("Found %d merged PRs since %s", len(prs), since.date())
+    prs = collect_merged_prs(gh, since, until)
+    log.info("Found %d merged PRs since %s%s", len(prs), since.date(),
+             f" until {until.date()}" if until else "")
 
     for pr in prs:
         if limit is not None and len(report.accepted) + len(report.already_present) >= limit:

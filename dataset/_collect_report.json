@@ -1,17 +1,21 @@
 {
   "summary": {
     "since": "2026-09-17T00:00:00+00:00",
-    "accepted": 20,
+    "until": null,
+    "limit": 25,
+    "accepted": 25,
     "already_present": 0,
-    "skipped": 13,
+    "skipped": 16,
     "errors": 0,
     "skip_reasons": {
-      "no_code_no_tests": 8,
-      "no_source_changes": 3,
+      "no_code_no_tests": 10,
+      "no_source_changes": 4,
       "no_test_changes": 2
     }
   },
   "since": "2026-09-17T00:00:00+00:00",
+  "until": null,
+  "limit": 25,
   "accepted": [
     22409,
     22404,
@@ -32,7 +36,12 @@
     22331,
     22133,
     22384,
-    22380
+    22380,
+    22381,
+    22374,
+    22340,
+    22332,
+    22333
   ],
   "already_present": [],
   "skipped": [
@@ -113,6 +122,24 @@
       "reason": "no_test_changes",
       "detail": "",
       "title": "Added PostgreSQL 19 to GitHub action builds."
+    },
+    {
+      "pr": 22372,
+      "reason": "no_source_changes",
+      "detail": "",
+      "title": "Refs #37505 -- Skipped test_combined_default_ordering_by_related_fields on Oracle."
+    },
+    {
+      "pr": 22362,
+      "reason": "no_code_no_tests",
+      "detail": "",
+      "title": "Fixed failing docs checks with blacken-docs 1.21.0."
+    },
+    {
+      "pr": 22308,
+      "reason": "no_code_no_tests",
+      "detail": "",
+      "title": "Fixed #37517 -- Corrected parameter names in password hashers docs."
     }
   ],
   "errors": []

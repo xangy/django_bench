@@ -1,0 +1,80 @@
+{
+  "pr_number": 22381,
+  "pr_title": "Reverted \"Fixed #37536, Refs #36593 -- Skipped deferred foreign keys in automatic admin changelist joins.\"",
+  "merged_at": "2026-12-01T20:48:34Z",
+  "merge_commit_sha": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37536
+    ],
+    "refs": [
+      36593
+    ]
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/contrib/admin/views/main.py"
+    ],
+    "tests": [
+      "tests/admin_changelist/tests.py"
+    ],
+    "docs_excluded_from_patch": [
+      "docs/releases/6.1.4.txt"
+    ]
+  },
+  "collected_at": "2026-12-17T19:56:33+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T20:11:33+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "admin_changelist.tests"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 3.0,
+      "after": 3.4,
+      "after2": 3.0
+    },
+    "counts": {
+      "before": {
+        "PASSED": 91,
+        "SKIPPED": 10
+      },
+      "after": {
+        "PASSED": 91,
+        "SKIPPED": 10
+      },
+      "after2": {
+        "PASSED": 91,
+        "SKIPPED": 10
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "dropped",
+    "reason": "empty_f2p",
+    "num_fail_to_pass": 0,
+    "num_pass_to_pass": 91
+  },
+  "trac_ticket": {
+    "id": "37536",
+    "summary": "Admin changelist raises FieldError when only() defers a foreign key in list_display",
+    "type": "Bug",
+    "component": "contrib.admin",
+    "status": "closed",
+    "resolution": "invalid",
+    "version": "6.1",
+    "fetched_at": "2026-12-17T20:27:20+00:00"
+  }
+}

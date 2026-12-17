@@ -3,11 +3,12 @@
 problem_statement = "<ticket summary>\\n\\n<ticket description>" (Trac wiki markup
 kept as-is). Ticket comments are not included: they often discuss or link the fix.
 
-If meta.json has an "interface_note" (exact names/messages the hidden tests
-check that the ticket doesn't state), it is appended under an "Interface
-requirements" heading. For instances flagged `interface_dependent` by stage 2,
-meta.json["problem_statement_check"] records which of those names / messages
-the final problem statement mentions.
+For instances flagged `interface_dependent` by stage 2 (the tests use names or
+check messages that the gold patch introduces), an "Interface requirements"
+section is generated from the gold patch and the tests (interfaces.describe)
+and appended. It is also saved in meta.json["interface_section"], and
+meta.json["problem_statement_check"] records which names / messages the final
+problem statement mentions.
 """
 
 from __future__ import annotations
@@ -23,6 +24,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
+
+from . import interfaces
 
 log = logging.getLogger(__name__)
 
@@ -45,16 +48,21 @@ def fetch_ticket(client: httpx.Client, ticket: int, retries: int = 4) -> dict:
     raise RuntimeError(f"ticket {ticket}: failed after {retries} attempts")
 
 
-NOTE_HEADER = "Interface requirements (names and messages the tests check exactly):"
+NOTE_HEADER = "Interface requirements:"
 
 
-def build_problem_statement(ticket: dict, interface_note: str | None = None) -> str:
+def build_problem_statement(ticket: dict, interface_section: str = "") -> str:
     summary = ticket["summary"].strip()
     description = ticket["description"].replace("\r\n", "\n").replace("\r", "\n").strip()
     text = f"{summary}\n\n{description}" if description else summary
-    if interface_note:
-        text += f"\n\n{NOTE_HEADER}\n{interface_note.strip()}"
+    if interface_section:
+        text += f"\n\n{NOTE_HEADER}\n{interface_section.strip()}"
     return text + "\n"
+
+
+def interface_names(validation: dict) -> list[str]:
+    names = validation.get("new_interfaces", [])
+    return names + [n for n in validation.get("before_missing_names", []) if n not in names]
 
 
 def interface_coverage(problem: str, validation: dict) -> dict:
@@ -62,10 +70,7 @@ def interface_coverage(problem: str, validation: dict) -> dict:
         probe = re.split(r"%[sdr(]|\{", text)[0].strip()
         return bool(probe) and probe in problem
 
-    names = validation.get("new_interfaces", []) + [
-        n for n in validation.get("before_missing_names", [])
-        if n not in validation.get("new_interfaces", [])
-    ]
+    names = interface_names(validation)
     messages = validation.get("asserted_messages", [])
     return {
         "names_mentioned": [n for n in names if re.search(rf"\b{re.escape(n)}\b", problem)],
@@ -106,17 +111,27 @@ def main() -> None:
                 continue
 
             ticket = fetch_ticket(client, instance["issue_id"])
-            instance["problem_statement"] = build_problem_statement(
-                ticket, meta.get("interface_note"))
+            validation = meta.get("validation", {})
+            section = ""
+            if validation.get("interface_dependent"):
+                section = interfaces.describe(instance["patch"], instance["test_patch"],
+                                              interface_names(validation))
+            instance["problem_statement"] = build_problem_statement(ticket, section)
+            meta.pop("interface_note", None)  # hand-written notes are no longer used
+            if section:
+                meta["interface_section"] = section
+            else:
+                meta.pop("interface_section", None)
             meta["trac_ticket"] = {
                 k: ticket.get(k) for k in
                 ("id", "summary", "type", "component", "status", "resolution", "version")
             } | {"fetched_at": datetime.now(UTC).isoformat(timespec="seconds")}
 
-            validation = meta.get("validation", {})
             if validation.get("interface_dependent"):
                 meta["problem_statement_check"] = interface_coverage(
                     instance["problem_statement"], validation)
+            else:
+                meta.pop("problem_statement_check", None)
 
             inst_path.write_text(json.dumps(instance, indent=2) + "\n", encoding="utf-8")
             meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
@@ -125,7 +140,13 @@ def main() -> None:
             log.info("%s <- #%s %s", d.name, instance["issue_id"], ticket["summary"][:70])
             time.sleep(args.delay)
 
+    warnings = 0
     for name, tid, status, summary, check in rows:
         if check and (check["names_missing"] or check["messages_missing"]):
-            print(f"{name} (#{tid}, {status}): not in ticket -> "
-                  f"names={check['names_missing']} messages={[m[:60] for m in check['messages_missing']]}")
+            warnings += 1
+            print(f"WARNING {name} (#{tid}, {status}): the problem statement doesn't mention "
+                  f"names={check['names_missing']} messages={[m[:60] for m in check['messages_missing']]} "
+                  f"that the tests check; see meta.json[\"interface_section\"].")
+    with_section = sum(1 for *_, check in rows if check is not None)
+    print(f"problem statements: {len(rows)} written, {with_section} with an interface "
+          f"section, {warnings} warning(s)")

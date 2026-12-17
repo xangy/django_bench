@@ -1,0 +1,77 @@
+{
+  "pr_number": 22374,
+  "pr_title": "Reverted \"Fixed #37531, Refs #37004 -- Preserved ordering of sliced querysets in model formsets.\"",
+  "merged_at": "2026-12-01T17:27:52Z",
+  "merge_commit_sha": "c2478276cf75bc1d3aff93358ef58f7fcf0907c1",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "c2478276cf75bc1d3aff93358ef58f7fcf0907c1"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37531
+    ],
+    "refs": [
+      37004
+    ]
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/forms/models.py"
+    ],
+    "tests": [
+      "tests/model_formsets/tests.py"
+    ],
+    "docs_excluded_from_patch": [
+      "docs/releases/6.1.4.txt"
+    ]
+  },
+  "collected_at": "2026-12-17T19:56:33+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T20:11:25+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "model_formsets.tests"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 3.2,
+      "after": 2.9,
+      "after2": 2.4
+    },
+    "counts": {
+      "before": {
+        "PASSED": 80
+      },
+      "after": {
+        "PASSED": 80
+      },
+      "after2": {
+        "PASSED": 80
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "dropped",
+    "reason": "empty_f2p",
+    "num_fail_to_pass": 0,
+    "num_pass_to_pass": 80
+  },
+  "trac_ticket": {
+    "id": "37531",
+    "summary": "Raise a better error when attempting to use a not-totally ordered queryset in a model formset",
+    "type": "Bug",
+    "component": "Forms",
+    "status": "assigned",
+    "resolution": "",
+    "version": "6.1",
+    "fetched_at": "2026-12-17T20:27:18+00:00"
+  }
+}

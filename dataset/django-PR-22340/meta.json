@@ -1,0 +1,73 @@
+{
+  "pr_number": 22340,
+  "pr_title": "Fixed #37538, Refs CVE-2026-84429 -- Ignored unparsable media ranges in Accept headers.",
+  "merged_at": "2026-11-27T08:37:29Z",
+  "merge_commit_sha": "c896b3e536e55ca6cf55515b236ba11cfda072b0",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "c896b3e536e55ca6cf55515b236ba11cfda072b0"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37538
+    ],
+    "refs": []
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/http/request.py"
+    ],
+    "tests": [
+      "tests/requests_tests/test_accept_header.py"
+    ],
+    "docs_excluded_from_patch": []
+  },
+  "collected_at": "2026-12-17T19:56:36+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T20:11:09+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "requests_tests.test_accept_header"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 2.3,
+      "after": 2.4,
+      "after2": 2.2
+    },
+    "counts": {
+      "before": {
+        "PASSED": 23,
+        "FAILED": 1
+      },
+      "after": {
+        "PASSED": 24
+      },
+      "after2": {
+        "PASSED": 24
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 1,
+    "num_pass_to_pass": 23
+  },
+  "trac_ticket": {
+    "id": "37538",
+    "summary": "Malformed Accept header crashes HttpRequest.accepts()/get_preferred_type() (HTTP 500) since CVE-2026-84429 fix",
+    "type": "Bug",
+    "component": "HTTP handling",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "5.2",
+    "fetched_at": "2026-12-17T20:27:13+00:00"
+  }
+}

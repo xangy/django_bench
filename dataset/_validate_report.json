@@ -1,7 +1,7 @@
 {
   "summary": {
-    "valid": 18,
-    "dropped:empty_f2p": 2
+    "valid": 21,
+    "dropped:empty_f2p": 4
   },
   "instances": [
     {
@@ -93,6 +93,30 @@
       "interface_dependent": false
     },
     {
+      "instance": "django-PR-22332",
+      "status": "valid",
+      "reason": null,
+      "f2p": 2,
+      "p2p": 80,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22333",
+      "status": "valid",
+      "reason": null,
+      "f2p": 1,
+      "p2p": 91,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22340",
+      "status": "valid",
+      "reason": null,
+      "f2p": 1,
+      "p2p": 23,
+      "interface_dependent": false
+    },
+    {
       "instance": "django-PR-22348",
       "status": "valid",
       "reason": null,
@@ -117,11 +141,27 @@
       "interface_dependent": false
     },
     {
+      "instance": "django-PR-22374",
+      "status": "dropped",
+      "reason": "empty_f2p",
+      "f2p": 0,
+      "p2p": 80,
+      "interface_dependent": false
+    },
+    {
       "instance": "django-PR-22380",
       "status": "dropped",
       "reason": "empty_f2p",
       "f2p": 0,
       "p2p": 211,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22381",
+      "status": "dropped",
+      "reason": "empty_f2p",
+      "f2p": 0,
+      "p2p": 91,
       "interface_dependent": false
     },
     {

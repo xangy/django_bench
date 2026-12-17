@@ -35,6 +35,10 @@ def main() -> None:
                         help="Only PRs merged within the last N months (default: 3).")
     parser.add_argument("--since", type=str,
                         help="Explicit cutoff date YYYY-MM-DD (overrides --months).")
+    parser.add_argument("--until", type=str,
+                        help="Only PRs merged before this time (exclusive), as YYYY-MM-DD or "
+                        "an ISO timestamp such as 2026-12-17T09:14:33Z (UTC if no zone). "
+                        "Default: no upper bound. Use it to re-create an earlier crawl.")
     parser.add_argument("--limit", type=int,
                         help="Stop after this many instances exist in the output dir.")
     parser.add_argument("--out", type=Path, default=Path("dataset"),
@@ -60,13 +64,18 @@ def main() -> None:
         since = datetime.strptime(args.since, "%Y-%m-%d").replace(tzinfo=UTC)
     else:
         since = months_ago(now, args.months).replace(hour=0, minute=0, second=0, microsecond=0)
+    until = None
+    if args.until:
+        until = datetime.fromisoformat(args.until.replace("Z", "+00:00"))
+        until = until if until.tzinfo else until.replace(tzinfo=UTC)
 
     from .collect import run
     from .github import GitHub
 
     gh = GitHub(os.environ.get("GITHUB_TOKEN") or None)
     try:
-        report = run(gh, args.repo_cache, args.out, since, limit=args.limit, force=args.force)
+        report = run(gh, args.repo_cache, args.out, since, limit=args.limit, force=args.force,
+                     until=until)
     finally:
         gh.close()
     print(json.dumps(report.summary(), indent=2))

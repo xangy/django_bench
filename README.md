@@ -45,10 +45,26 @@ Stages 2 and 3 don't use the token.
 
 ```sh
 uv run django-bench                   # PRs merged in the last 3 months, newest first
-uv run django-bench --limit 20        # stop once 20 instances exist
+uv run django-bench --limit 25        # stop once 25 instances exist
 uv run django-bench --since 2026-10-01
+uv run django-bench --until 2026-12-17T19:56:12Z   # only PRs merged before this time
 uv run django-bench --force           # rebuild existing instance directories
 ```
+
+To re-create the current dataset from scratch (the same 25 PRs: 21 valid,
+4 dropped), run stage 1 with the window and limit it was collected with, then
+stages 2 and 3 and the export:
+
+```sh
+uv run django-bench --since 2026-09-17 --until 2026-12-17T19:56:12Z --limit 25
+uv run django-bench-validate
+uv run django-bench-problems
+uv run django-bench-export
+```
+
+`--until` is the time the dataset was collected. Without it the window ends now,
+so PRs merged since then are picked up first and the set changes.
+`_collect_report.json` records `since`, `until` and `limit` of each run.
 
 On first run a bare clone of Django is created in `.cache/django.git`. Diffs,
 `base_commit` and `version` are taken from it, not from the API.
@@ -172,13 +188,19 @@ uv run django-bench-problems --force    # refetch all
 
 `problem_statement` = Trac ticket summary + description (`issue_id`), wiki markup
 kept, comments excluded. Ticket metadata is saved in `meta.json["trac_ticket"]`.
-For `interface_dependent` instances, `meta.json["problem_statement_check"]` lists
-which new names / asserted messages the ticket does and doesn't mention.
 
-If `meta.json["interface_note"]` is set, it is appended to the problem statement
-under "Interface requirements (names and messages the tests check exactly):".
-It is written by hand for instances whose hidden tests assert names or messages
-the ticket doesn't state (currently #16681, #21194, #21851) and survives `--force`.
+For `interface_dependent` instances (the tests use new names or check exact
+messages from the gold patch), an "Interface requirements:" section is generated
+and appended. It has two parts:
+
+- **New names**, with their class and file, e.g. `` `Query.extra_select_mask` (django/db/models/sql/query.py) ``.
+- **Messages**, each as its template from the gold patch plus up to two concrete
+  examples from the tests.
+
+The generated text is also saved in `meta.json["interface_section"]`.
+`meta.json["problem_statement_check"]` lists which names and messages the final
+statement mentions. The run ends with a summary line, and prints a `WARNING` line
+for any instance where something is still missing.
 
 ## Export: dataset + test environment for other projects
 

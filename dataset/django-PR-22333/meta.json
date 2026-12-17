@@ -1,0 +1,80 @@
+{
+  "pr_number": 22333,
+  "pr_title": "Fixed #37536 -- Skipped deferred foreign keys in automatic admin changelist joins.",
+  "merged_at": "2026-11-26T10:41:24Z",
+  "merge_commit_sha": "8afdd2bda1063a737bca7e3ecfa41bbbaf03c161",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "8afdd2bda1063a737bca7e3ecfa41bbbaf03c161"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37536
+    ],
+    "refs": [
+      36593
+    ]
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/contrib/admin/views/main.py"
+    ],
+    "tests": [
+      "tests/admin_changelist/tests.py"
+    ],
+    "docs_excluded_from_patch": [
+      "docs/releases/6.1.4.txt"
+    ]
+  },
+  "collected_at": "2026-12-17T19:56:38+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T20:11:01+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "admin_changelist.tests"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 3.0,
+      "after": 2.9,
+      "after2": 3.2
+    },
+    "counts": {
+      "before": {
+        "PASSED": 91,
+        "FAILED": 1,
+        "SKIPPED": 10
+      },
+      "after": {
+        "PASSED": 92,
+        "SKIPPED": 10
+      },
+      "after2": {
+        "PASSED": 92,
+        "SKIPPED": 10
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 1,
+    "num_pass_to_pass": 91
+  },
+  "trac_ticket": {
+    "id": "37536",
+    "summary": "Admin changelist raises FieldError when only() defers a foreign key in list_display",
+    "type": "Bug",
+    "component": "contrib.admin",
+    "status": "closed",
+    "resolution": "invalid",
+    "version": "6.1",
+    "fetched_at": "2026-12-17T20:27:11+00:00"
+  }
+}
