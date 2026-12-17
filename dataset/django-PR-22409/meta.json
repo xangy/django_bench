@@ -1,0 +1,80 @@
+{
+  "pr_number": 22409,
+  "pr_title": "Fixed #37519, Refs #31317 -- Preserved unrelated deferred SQL when removing unique_together.",
+  "merged_at": "2026-12-11T13:04:03Z",
+  "merge_commit_sha": "f608b2407eb85b6874ba1b80c7fd4967bfef8164",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "f608b2407eb85b6874ba1b80c7fd4967bfef8164"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37519
+    ],
+    "refs": [
+      31317
+    ]
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/db/backends/base/schema.py"
+    ],
+    "tests": [
+      "tests/migrations/test_operations.py"
+    ],
+    "docs_excluded_from_patch": [
+      "docs/releases/6.1.5.txt"
+    ]
+  },
+  "collected_at": "2026-12-17T09:14:33+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:37:14+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "migrations.test_operations"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 3.3,
+      "after": 3.5,
+      "after2": 3.6
+    },
+    "counts": {
+      "before": {
+        "PASSED": 178,
+        "SKIPPED": 2,
+        "FAILED": 4
+      },
+      "after": {
+        "PASSED": 182,
+        "SKIPPED": 2
+      },
+      "after2": {
+        "PASSED": 182,
+        "SKIPPED": 2
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 4,
+    "num_pass_to_pass": 178
+  },
+  "trac_ticket": {
+    "id": "37519",
+    "summary": "Removing unique_together in the same migration as CreateModel drops a pending index, or crashes with KeyError: 'columns'",
+    "type": "Bug",
+    "component": "Migrations",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "6.1",
+    "fetched_at": "2026-12-17T09:48:27+00:00"
+  }
+}

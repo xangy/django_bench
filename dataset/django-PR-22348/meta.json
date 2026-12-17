@@ -1,0 +1,75 @@
+{
+  "pr_number": 22348,
+  "pr_title": "Fixed #37521, Refs #36496 -- Prevented the SQLite backend from creating directories for URI database names.",
+  "merged_at": "2026-12-10T08:13:26Z",
+  "merge_commit_sha": "53155300b4967a7adff142b73b32add8ade44563",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "53155300b4967a7adff142b73b32add8ade44563"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37521
+    ],
+    "refs": [
+      36496
+    ]
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/db/backends/sqlite3/base.py"
+    ],
+    "tests": [
+      "tests/backends/sqlite/tests.py"
+    ],
+    "docs_excluded_from_patch": []
+  },
+  "collected_at": "2026-12-17T09:14:40+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:36:51+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "backends.sqlite.tests"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 2.1,
+      "after": 1.8,
+      "after2": 2.0
+    },
+    "counts": {
+      "before": {
+        "PASSED": 24,
+        "FAILED": 1
+      },
+      "after": {
+        "PASSED": 25
+      },
+      "after2": {
+        "PASSED": 25
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 1,
+    "num_pass_to_pass": 24
+  },
+  "trac_ticket": {
+    "id": "37521",
+    "summary": "SQLite backend creates a \"file:\" directory tree for URI database names",
+    "type": "Bug",
+    "component": "Database layer (models, ORM)",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "dev",
+    "fetched_at": "2026-12-17T09:48:24+00:00"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "pr_number": 22380,
+  "pr_title": "Fixed #37506 -- Fixed crash in executemany() on Oracle when some params are LOBs.",
+  "merged_at": "2026-12-01T23:41:44Z",
+  "merge_commit_sha": "b1508b3434325940436ff796fb43b5058a1d4a92",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "3a9325587d6029406462be7b1c7a1cea32d35e0a",
+    "ff838be9c38ca57a776b91c236084fac180c56d3",
+    "b1508b3434325940436ff796fb43b5058a1d4a92"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37506,
+      37411
+    ],
+    "refs": [
+      37506
+    ]
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/contrib/gis/db/backends/oracle/adapter.py",
+      "django/db/backends/oracle/base.py"
+    ],
+    "tests": [
+      "tests/backends/tests.py",
+      "tests/model_fields/test_jsonfield.py",
+      "tests/queries/test_bulk_update.py"
+    ],
+    "docs_excluded_from_patch": [
+      "docs/releases/6.1.4.txt"
+    ]
+  },
+  "collected_at": "2026-12-17T09:14:56+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:37:04+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "backends.tests",
+      "model_fields.test_jsonfield",
+      "queries.test_bulk_update"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 3.7,
+      "after": 3.1,
+      "after2": 3.4
+    },
+    "counts": {
+      "before": {
+        "PASSED": 211,
+        "SKIPPED": 16
+      },
+      "after": {
+        "PASSED": 211,
+        "SKIPPED": 16
+      },
+      "after2": {
+        "PASSED": 211,
+        "SKIPPED": 16
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "dropped",
+    "reason": "empty_f2p",
+    "num_fail_to_pass": 0,
+    "num_pass_to_pass": 211
+  },
+  "trac_ticket": {
+    "id": "37506",
+    "summary": "Oracle \"executemany()\" fails with mixed-length strings in Django 6.1.3, but works in Django 6.1.2",
+    "type": "Bug",
+    "component": "Database layer (models, ORM)",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "6.1",
+    "fetched_at": "2026-12-17T09:48:26+00:00"
+  }
+}

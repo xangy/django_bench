@@ -1,0 +1,74 @@
+{
+  "pr_number": 21869,
+  "pr_title": "Fixed #37310 -- Prevented attributed MediaAsset equality with strings.",
+  "merged_at": "2026-12-08T10:42:11Z",
+  "merge_commit_sha": "aee0a97dfd60d0d241d028cfb89d00355d726d9d",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "aee0a97dfd60d0d241d028cfb89d00355d726d9d"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37310
+    ],
+    "refs": []
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "AUTHORS",
+      "django/forms/widgets.py"
+    ],
+    "tests": [
+      "tests/forms_tests/tests/test_media.py"
+    ],
+    "docs_excluded_from_patch": []
+  },
+  "collected_at": "2026-12-17T09:14:45+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:36:21+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "forms_tests.tests.test_media"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 1.8,
+      "after": 1.8,
+      "after2": 2.0
+    },
+    "counts": {
+      "before": {
+        "PASSED": 50,
+        "FAILED": 1
+      },
+      "after": {
+        "PASSED": 51
+      },
+      "after2": {
+        "PASSED": 51
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 1,
+    "num_pass_to_pass": 50
+  },
+  "trac_ticket": {
+    "id": "37310",
+    "summary": "MediaAsset instances with attributes should not compare equal to strings",
+    "type": "Bug",
+    "component": "Forms",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "6.1",
+    "fetched_at": "2026-12-17T09:48:20+00:00"
+  }
+}

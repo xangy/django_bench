@@ -1,0 +1,36 @@
+{
+  "instance_id": "django__django-22258",
+  "repo": "django/django",
+  "issue_id": 36307,
+  "base_commit": "de37857e23ad9852f0df343ffb38a69683fd0691",
+  "problem_statement": "Support passing depth to naturaltime, timesince and timeuntil filters\n\nI propose extending these filters to accept an optional `depth` argument that gets passed downstream:\n\n- `timesince` would pass depth to `django.utils.timesince.timesince()`\n- `timeuntil` would pass depth to `django.utils.timesince.timeuntil()`\n- `naturaltime` would pass depth to `NaturalTimeFormatter.string_for()`, which would then pass it to the underlying `timesince`/`timeuntil` calls\n\n----\n\n''Example'':\nFor a datetime object `dt` representing 38 days in the past:\n\n`{{ dt|naturaltime:\"1\" }}`  would return \"1 month ago\", instead of the current depth=2 output: \"1 month, 1 week ago\"\n",
+  "version": "6.2",
+  "python_version": "3.12",
+  "requirements_cutoff": "2026-11-23T14:37:15Z",
+  "base_image": "python:3.12.16-slim-trixie",
+  "issue_url": "https://code.djangoproject.com/ticket/36307",
+  "pr_url": "https://github.com/django/django/pull/22258",
+  "patch": "diff --git a/django/contrib/humanize/templatetags/humanize.py b/django/contrib/humanize/templatetags/humanize.py\nindex 79d2e15667..0efe12100d 100644\n--- a/django/contrib/humanize/templatetags/humanize.py\n+++ b/django/contrib/humanize/templatetags/humanize.py\n@@ -208,12 +208,12 @@ def naturalday(value, arg=None):\n # This filter doesn't require expects_localtime=True because it deals properly\n # with both naive and aware datetimes. Therefore avoid the cost of conversion.\n @register.filter\n-def naturaltime(value):\n+def naturaltime(value, depth=2):\n     \"\"\"\n     For date and time values show how many seconds, minutes, or hours ago\n     compared to current timestamp return representing string.\n     \"\"\"\n-    return NaturalTimeFormatter.string_for(value)\n+    return NaturalTimeFormatter.string_for(value, depth=depth)\n \n \n class NaturalTimeFormatter:\n@@ -303,7 +303,7 @@ class NaturalTimeFormatter:\n     }\n \n     @classmethod\n-    def string_for(cls, value):\n+    def string_for(cls, value, depth=2):\n         if not isinstance(value, date):  # datetime is a subclass of date\n             return value\n \n@@ -313,7 +313,7 @@ class NaturalTimeFormatter:\n             if delta.days != 0:\n                 return cls.time_strings[\"past-day\"] % {\n                     \"delta\": defaultfilters.timesince(\n-                        value, now, time_strings=cls.past_substrings\n+                        value, now, time_strings=cls.past_substrings, depth=depth\n                     ),\n                 }\n             elif delta.seconds == 0:\n@@ -331,7 +331,7 @@ class NaturalTimeFormatter:\n             if delta.days != 0:\n                 return cls.time_strings[\"future-day\"] % {\n                     \"delta\": defaultfilters.timeuntil(\n-                        value, now, time_strings=cls.future_substrings\n+                        value, now, time_strings=cls.future_substrings, depth=depth\n                     ),\n                 }\n             elif delta.seconds == 0:\n",
+  "test_patch": "diff --git a/tests/humanize_tests/tests.py b/tests/humanize_tests/tests.py\nindex 91e9127a65..4ad7e868e0 100644\n--- a/tests/humanize_tests/tests.py\n+++ b/tests/humanize_tests/tests.py\n@@ -570,6 +570,68 @@ class HumanizeTests(SimpleTestCase):\n         finally:\n             humanize.datetime = orig_humanize_datetime\n \n+    def test_naturaltime_depth(self):\n+        test_list = [\n+            now,\n+            now - datetime.timedelta(hours=1, minutes=30, seconds=30),\n+            now - datetime.timedelta(hours=23, minutes=50, seconds=50),\n+            now - datetime.timedelta(days=1),\n+            now - datetime.timedelta(days=1, minutes=30),\n+            now - datetime.timedelta(days=500),\n+            now + datetime.timedelta(days=2, hours=6, minutes=30),\n+            now + datetime.timedelta(days=500),\n+        ]\n+        results = {\n+            1: [\n+                \"now\",\n+                \"an hour ago\",\n+                \"23\\xa0hours ago\",\n+                \"1\\xa0day ago\",\n+                \"1\\xa0day ago\",\n+                \"1\\xa0year ago\",\n+                \"2\\xa0days from now\",\n+                \"1\\xa0year from now\",\n+            ],\n+            2: [\n+                \"now\",\n+                \"an hour ago\",\n+                \"23\\xa0hours ago\",\n+                \"1\\xa0day ago\",\n+                \"1\\xa0day ago\",\n+                \"1\\xa0year, 4\\xa0months ago\",\n+                \"2\\xa0days, 6\\xa0hours from now\",\n+                \"1\\xa0year, 4\\xa0months from now\",\n+            ],\n+            3: [\n+                \"now\",\n+                \"an hour ago\",\n+                \"23\\xa0hours ago\",\n+                \"1\\xa0day ago\",\n+                \"1\\xa0day ago\",\n+                \"1\\xa0year, 4\\xa0months, 1\\xa0week ago\",\n+                \"2\\xa0days, 6\\xa0hours, 30\\xa0minutes from now\",\n+                \"1\\xa0year, 4\\xa0months, 1\\xa0week from now\",\n+            ],\n+            4: [\n+                \"now\",\n+                \"an hour ago\",\n+                \"23\\xa0hours ago\",\n+                \"1\\xa0day ago\",\n+                \"1\\xa0day ago\",\n+                \"1\\xa0year, 4\\xa0months, 1\\xa0week, 5\\xa0days ago\",\n+                \"2\\xa0days, 6\\xa0hours, 30\\xa0minutes from now\",\n+                \"1\\xa0year, 4\\xa0months, 1\\xa0week, 6\\xa0days from now\",\n+            ],\n+        }\n+\n+        orig_humanize_datetime, humanize.datetime = humanize.datetime, MockDateTime\n+        try:\n+            with translation.override(\"en\"):\n+                for depth, result_list in results.items():\n+                    self.humanize_tester(test_list, result_list, f\"naturaltime:{depth}\")\n+        finally:\n+            humanize.datetime = orig_humanize_datetime\n+\n     def test_naturaltime_as_documented(self):\n         \"\"\"\n         #23340 -- Verify the documented behavior of humanize.naturaltime.\n",
+  "created_at": "2026-11-06T16:05:34Z",
+  "FAIL_TO_PASS": [
+    "humanize_tests.tests.HumanizeTests.test_naturaltime_depth"
+  ],
+  "PASS_TO_PASS": [
+    "humanize_tests.tests.HumanizeTests.test_apnumber",
+    "humanize_tests.tests.HumanizeTests.test_i18n_html_ordinal",
+    "humanize_tests.tests.HumanizeTests.test_i18n_intcomma",
+    "humanize_tests.tests.HumanizeTests.test_i18n_intword",
+    "humanize_tests.tests.HumanizeTests.test_inflection_for_timedelta",
+    "humanize_tests.tests.HumanizeTests.test_intcomma",
+    "humanize_tests.tests.HumanizeTests.test_intcomma_without_number_grouping",
+    "humanize_tests.tests.HumanizeTests.test_intword",
+    "humanize_tests.tests.HumanizeTests.test_l10n_intcomma",
+    "humanize_tests.tests.HumanizeTests.test_naturalday",
+    "humanize_tests.tests.HumanizeTests.test_naturalday_tz",
+    "humanize_tests.tests.HumanizeTests.test_naturalday_uses_localtime",
+    "humanize_tests.tests.HumanizeTests.test_naturaltime",
+    "humanize_tests.tests.HumanizeTests.test_naturaltime_as_documented",
+    "humanize_tests.tests.HumanizeTests.test_ordinal"
+  ]
+}

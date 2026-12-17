@@ -1,0 +1,80 @@
+{
+  "pr_number": 22040,
+  "pr_title": "Fixed #37372 -- Made handling of null values in __in lookups consistent.",
+  "merged_at": "2026-12-10T14:33:38Z",
+  "merge_commit_sha": "de37857e23ad9852f0df343ffb38a69683fd0691",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "e41329dc67c94a21290ba66f846ff12b0a2f958d",
+    "de37857e23ad9852f0df343ffb38a69683fd0691"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37372
+    ],
+    "refs": [
+      37372
+    ]
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/db/models/lookups.py",
+      "django/db/models/sql/query.py"
+    ],
+    "tests": [
+      "tests/lookup/tests.py"
+    ],
+    "docs_excluded_from_patch": []
+  },
+  "collected_at": "2026-12-17T09:14:37+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:36:26+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "lookup.tests"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 2.2,
+      "after": 1.9,
+      "after2": 1.8
+    },
+    "counts": {
+      "before": {
+        "PASSED": 138,
+        "FAILED": 3,
+        "SKIPPED": 2
+      },
+      "after": {
+        "PASSED": 141,
+        "SKIPPED": 2
+      },
+      "after2": {
+        "PASSED": 141,
+        "SKIPPED": 2
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 3,
+    "num_pass_to_pass": 138
+  },
+  "trac_ticket": {
+    "id": "37372",
+    "summary": "Handling of null values in __in lookups is inconsistent",
+    "type": "Bug",
+    "component": "Database layer (models, ORM)",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "6.1",
+    "fetched_at": "2026-12-17T09:48:21+00:00"
+  }
+}

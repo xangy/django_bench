@@ -1,0 +1,13 @@
+# Validation layer used only by this project (not exported): adds the stdin
+# entrypoint and test runner on top of the environment image built from
+# ../Dockerfile.
+#
+#   podman build --build-arg BASE_IMAGE=<environment image> -t <tag> <this dir>
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+
+USER root
+COPY entrypoint.sh run_tests.sh /usr/local/bin/
+RUN chmod 755 /usr/local/bin/entrypoint.sh /usr/local/bin/run_tests.sh
+
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

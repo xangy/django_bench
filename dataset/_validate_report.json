@@ -1,0 +1,168 @@
+{
+  "summary": {
+    "valid": 18,
+    "dropped:empty_f2p": 2
+  },
+  "instances": [
+    {
+      "instance": "django-PR-16681",
+      "status": "valid",
+      "reason": null,
+      "f2p": 10,
+      "p2p": 1428,
+      "interface_dependent": true
+    },
+    {
+      "instance": "django-PR-21127",
+      "status": "valid",
+      "reason": null,
+      "f2p": 1,
+      "p2p": 49,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-21194",
+      "status": "valid",
+      "reason": null,
+      "f2p": 3,
+      "p2p": 62,
+      "interface_dependent": true
+    },
+    {
+      "instance": "django-PR-21851",
+      "status": "valid",
+      "reason": null,
+      "f2p": 1,
+      "p2p": 72,
+      "interface_dependent": true
+    },
+    {
+      "instance": "django-PR-21869",
+      "status": "valid",
+      "reason": null,
+      "f2p": 1,
+      "p2p": 50,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22040",
+      "status": "valid",
+      "reason": null,
+      "f2p": 3,
+      "p2p": 138,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22133",
+      "status": "valid",
+      "reason": null,
+      "f2p": 2,
+      "p2p": 224,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22258",
+      "status": "valid",
+      "reason": null,
+      "f2p": 1,
+      "p2p": 15,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22262",
+      "status": "dropped",
+      "reason": "empty_f2p",
+      "f2p": 0,
+      "p2p": 88,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22326",
+      "status": "valid",
+      "reason": null,
+      "f2p": 3,
+      "p2p": 97,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22331",
+      "status": "valid",
+      "reason": null,
+      "f2p": 4,
+      "p2p": 34,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22348",
+      "status": "valid",
+      "reason": null,
+      "f2p": 1,
+      "p2p": 24,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22350",
+      "status": "valid",
+      "reason": null,
+      "f2p": 1,
+      "p2p": 63,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22370",
+      "status": "valid",
+      "reason": null,
+      "f2p": 1,
+      "p2p": 78,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22380",
+      "status": "dropped",
+      "reason": "empty_f2p",
+      "f2p": 0,
+      "p2p": 211,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22384",
+      "status": "valid",
+      "reason": null,
+      "f2p": 1,
+      "p2p": 203,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22404",
+      "status": "valid",
+      "reason": null,
+      "f2p": 2,
+      "p2p": 38,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22409",
+      "status": "valid",
+      "reason": null,
+      "f2p": 4,
+      "p2p": 178,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22410",
+      "status": "valid",
+      "reason": null,
+      "f2p": 2,
+      "p2p": 100,
+      "interface_dependent": false
+    },
+    {
+      "instance": "django-PR-22427",
+      "status": "valid",
+      "reason": null,
+      "f2p": 3,
+      "p2p": 296,
+      "interface_dependent": false
+    }
+  ]
+}

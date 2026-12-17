@@ -1,0 +1,76 @@
+{
+  "pr_number": 22370,
+  "pr_title": "Fixed #37555 -- Fixed handling of CSRF + non UTF-8 encodings.",
+  "merged_at": "2026-12-09T18:55:09Z",
+  "merge_commit_sha": "06ab068c2e7f8d30f77f34f0d1359158a1920935",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "06ab068c2e7f8d30f77f34f0d1359158a1920935"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37555
+    ],
+    "refs": []
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "AUTHORS",
+      "django/http/request.py"
+    ],
+    "tests": [
+      "tests/requests_tests/tests.py"
+    ],
+    "docs_excluded_from_patch": [
+      "docs/releases/6.1.5.txt"
+    ]
+  },
+  "collected_at": "2026-12-17T09:14:42+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:36:58+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "requests_tests.tests"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 1.8,
+      "after": 2.4,
+      "after2": 1.7
+    },
+    "counts": {
+      "before": {
+        "PASSED": 78,
+        "FAILED": 1
+      },
+      "after": {
+        "PASSED": 79
+      },
+      "after2": {
+        "PASSED": 79
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 1,
+    "num_pass_to_pass": 78
+  },
+  "trac_ticket": {
+    "id": "37555",
+    "summary": "Non UTF-8 form submissions crash CSRF error handling instead of returning a 400 response",
+    "type": "Bug",
+    "component": "HTTP handling",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "6.1",
+    "fetched_at": "2026-12-17T09:48:25+00:00"
+  }
+}

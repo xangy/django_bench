@@ -1,0 +1,939 @@
+diff --git a/tests/aggregation/tests.py b/tests/aggregation/tests.py
+index f6b676ade4..e3b184b382 100644
+--- a/tests/aggregation/tests.py
++++ b/tests/aggregation/tests.py
+@@ -54,10 +54,10 @@ from django.db.models.functions import (
+     TruncDate,
+     TruncHour,
+ )
+-from django.test import TestCase
+-from django.test.testcases import skipIfDBFeature, skipUnlessDBFeature
++from django.test import TestCase, ignore_warnings, skipIfDBFeature, skipUnlessDBFeature
+ from django.test.utils import Approximate, CaptureQueriesContext
+ from django.utils import timezone
++from django.utils.deprecation import RemovedInDjango2029Warning
+ 
+ from .models import Author, Book, Employee, Publisher, Store
+ 
+@@ -2310,6 +2310,8 @@ class AggregateTestCase(TestCase):
+                 with self.assertRaisesMessage(ValueError, msg):
+                     Author.objects.aggregate(**{crafted_alias: Avg("age")})
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_exists_extra_where_with_aggregate(self):
+         qs = Book.objects.annotate(
+             count=Count("id"),
+diff --git a/tests/aggregation_regress/tests.py b/tests/aggregation_regress/tests.py
+index 5279ccc717..7638fde314 100644
+--- a/tests/aggregation_regress/tests.py
++++ b/tests/aggregation_regress/tests.py
+@@ -25,9 +25,12 @@ from django.db.models import (
+     When,
+ )
+ from django.db.models.functions import Cast, Concat
+-from django.test import TestCase, skipUnlessDBFeature
+-from django.test.utils import Approximate, ignore_warnings
+-from django.utils.deprecation import RemovedInDjango2028Warning
++from django.test import TestCase, ignore_warnings, skipUnlessDBFeature
++from django.test.utils import Approximate
++from django.utils.deprecation import (
++    RemovedInDjango2028Warning,
++    RemovedInDjango2029Warning,
++)
+ 
+ from .models import (
+     Alfa,
+@@ -188,7 +191,9 @@ class AggregationTests(TestCase):
+             publications=Count("id")
+         )
+         self.assertEqual(qs.order_by("id").count(), len(qs.order_by("id")))
+-        self.assertEqual(qs.extra(order_by=["id"]).count(), len(qs.order_by("id")))
++        # Entire block can be removed once deprecation period ends.
++        with ignore_warnings(category=RemovedInDjango2029Warning):
++            self.assertEqual(qs.extra(order_by=["id"]).count(), len(qs.order_by("id")))
+         self.assertEqual(qs.order_by("-id").count(), len(qs.order_by("-id")))
+         self.assertEqual(
+             qs.order_by("-publications").count(), len(qs.order_by("-publications"))
+@@ -265,6 +270,8 @@ class AggregationTests(TestCase):
+         qs2 = books.filter(id__in=list(qs))
+         self.assertEqual(list(qs1), list(qs2))
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     @skipUnlessDBFeature("supports_subqueries_in_group_by")
+     def test_annotate_with_extra(self):
+         """
+@@ -314,14 +321,18 @@ class AggregationTests(TestCase):
+             {"pages__sum": 3703, "pages__avg": Approximate(617.166, places=2)},
+         )
+ 
+-        # Aggregate overrides extra selected column
+-        self.assertEqual(
+-            Book.objects.extra(select={"price_per_page": "price / pages"}).aggregate(
+-                Sum("pages")
+-            ),
+-            {"pages__sum": 3703},
+-        )
++        # Entire block can be removed once deprecation period ends.
++        with ignore_warnings(category=RemovedInDjango2029Warning):
++            # Aggregate overrides extra selected column
++            self.assertEqual(
++                Book.objects.extra(
++                    select={"price_per_page": "price / pages"}
++                ).aggregate(Sum("pages")),
++                {"pages__sum": 3703},
++            )
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_annotation(self):
+         # Annotations get combined with extra select clauses
+         obj = (
+@@ -917,6 +928,8 @@ class AggregationTests(TestCase):
+             lambda b: (b.name, b.authors__age__avg, b.publisher.name, b.contact.name),
+         )
+ 
++    # Entire block can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_values_extra_grouping(self):
+         # Regression for #10132 - If the values() clause only mentioned extra
+         # (select=) columns, those columns are used for grouping
+@@ -1103,6 +1116,8 @@ class AggregationTests(TestCase):
+             ],
+         )
+ 
++    # Entire block can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_select_grouping_with_params(self):
+         # Regression for #10290 - extra selects with parameters can be used for
+         # grouping.
+diff --git a/tests/annotations/tests.py b/tests/annotations/tests.py
+index b540719ee4..dc15b26c4b 100644
+--- a/tests/annotations/tests.py
++++ b/tests/annotations/tests.py
+@@ -41,9 +41,12 @@ from django.db.models.functions import (
+     TruncMonth,
+ )
+ from django.db.models.sql.query import get_field_names_from_opts
+-from django.test import TestCase, skipUnlessDBFeature
++from django.test import TestCase, ignore_warnings, skipUnlessDBFeature
+ from django.test.utils import register_lookup
+-from django.utils.deprecation import RemovedInDjango2028Warning
++from django.utils.deprecation import (
++    RemovedInDjango2028Warning,
++    RemovedInDjango2029Warning,
++)
+ 
+ from .models import (
+     Author,
+@@ -799,10 +802,9 @@ class NonAggregateAnnotationTestCase(TestCase):
+         Columns are aligned in the correct order for resolve_columns. This test
+         will fail on MySQL if column ordering is out. Column fields should be
+         aligned as:
+-        1. extra_select
+-        2. model_fields
+-        3. annotation_fields
+-        4. model_related_fields
++        1. model_fields
++        2. annotation_fields
++        3. model_related_fields
+         """
+         store = Store.objects.first()
+         e1 = Employee.objects.create(
+@@ -822,13 +824,15 @@ class NonAggregateAnnotationTestCase(TestCase):
+             salary=Decimal(40000.00),
+         )
+ 
+-        qs = (
+-            Employee.objects.extra(select={"random_value": "42"})
+-            .select_related("store")
+-            .annotate(
+-                annotated_value=Value(17),
++        # random_value annotation can be removed once deprecation period ends.
++        with ignore_warnings(category=RemovedInDjango2029Warning):
++            qs = (
++                Employee.objects.extra(select={"random_value": "42"})
++                .select_related("store")
++                .annotate(
++                    annotated_value=Value(17),
++                )
+             )
+-        )
+ 
+         rows = [
+             (e1.pk, "Max", True, 42, "Paine", 23, Decimal(50000.00), store.name, 17),
+@@ -880,13 +884,15 @@ class NonAggregateAnnotationTestCase(TestCase):
+             salary=Decimal(40000.00),
+         )
+ 
+-        qs = (
+-            Employee.objects.extra(select={"random_value": "42"})
+-            .select_related("store")
+-            .annotate(
+-                annotated_value=Value(17),
++        # random_value annotation can be removed once deprecation period ends.
++        with ignore_warnings(category=RemovedInDjango2029Warning):
++            qs = (
++                Employee.objects.extra(select={"random_value": "42"})
++                .select_related("store")
++                .annotate(
++                    annotated_value=Value(17),
++                )
+             )
+-        )
+ 
+         rows = [
+             (e1.pk, "Max", True, 42, "Paine", 23, Decimal(50000.00), store.name, 17),
+diff --git a/tests/backends/tests.py b/tests/backends/tests.py
+index fdd9bde630..567b9cf893 100644
+--- a/tests/backends/tests.py
++++ b/tests/backends/tests.py
+@@ -91,9 +91,7 @@ class LastExecutedQueryTest(TestCase):
+ 
+     def test_query_encoding(self):
+         """last_executed_query() returns a string."""
+-        data = RawData.objects.filter(raw_data=b"\x00\x46  \xfe").extra(
+-            select={"föö": 1}
+-        )
++        data = RawData.objects.filter(raw_data=b"\x00\x46  \xfe").annotate(föö=Value(1))
+         sql, params = data.query.sql_with_params()
+         with data.query.get_compiler("default").execute_sql(CURSOR) as cursor:
+             last_sql = cursor.db.ops.last_executed_query(cursor, sql, params)
+diff --git a/tests/basic/tests.py b/tests/basic/tests.py
+index 508e211b9e..19ea4aaab4 100644
+--- a/tests/basic/tests.py
++++ b/tests/basic/tests.py
+@@ -20,11 +20,15 @@ from django.test import (
+     SimpleTestCase,
+     TestCase,
+     TransactionTestCase,
++    ignore_warnings,
+     skipUnlessDBFeature,
+ )
+ from django.test.utils import CaptureQueriesContext
+ from django.utils.connection import ConnectionDoesNotExist
+-from django.utils.deprecation import RemovedInDjango2028Warning
++from django.utils.deprecation import (
++    RemovedInDjango2028Warning,
++    RemovedInDjango2029Warning,
++)
+ from django.utils.translation import gettext_lazy
+ 
+ from .models import (
+@@ -348,6 +352,8 @@ class ModelTest(TestCase):
+         s = {a10, a11, a12}
+         self.assertIn(Article.objects.get(headline="Article 11"), s)
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_method_select_argument_with_dashes_and_values(self):
+         # The 'select' argument to extra() supports names with dashes in
+         # them, as long as you use values().
+@@ -376,6 +382,8 @@ class ModelTest(TestCase):
+             ],
+         )
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_method_select_argument_with_dashes(self):
+         # If you use 'select' with extra() and names containing dashes on a
+         # query that's *not* a values() query, those extra 'select' values
+diff --git a/tests/defer/tests.py b/tests/defer/tests.py
+index 4930b64ec4..652f8664ae 100644
+--- a/tests/defer/tests.py
++++ b/tests/defer/tests.py
+@@ -1,8 +1,10 @@
+ from django.core.exceptions import FieldDoesNotExist, FieldError, FieldFetchBlocked
+ from django.db.models import FETCH_PEERS, FETCH_RAISE
+-from django.test import SimpleTestCase, TestCase
+-from django.test.utils import ignore_warnings
+-from django.utils.deprecation import RemovedInDjango2028Warning
++from django.test import SimpleTestCase, TestCase, ignore_warnings
++from django.utils.deprecation import (
++    RemovedInDjango2028Warning,
++    RemovedInDjango2029Warning,
++)
+ 
+ from .models import (
+     BigChild,
+@@ -95,6 +97,8 @@ class DeferTests(AssertionMixin, TestCase):
+             for p in s.primary_set.only("pk"):
+                 _ = p.pk
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_defer_extra(self):
+         qs = Primary.objects.all()
+         self.assert_delayed(qs.defer("name").extra(select={"a": 1})[0], 1)
+diff --git a/tests/delete_regress/tests.py b/tests/delete_regress/tests.py
+index 40f556bb85..0cfe43a7e3 100644
+--- a/tests/delete_regress/tests.py
++++ b/tests/delete_regress/tests.py
+@@ -6,8 +6,10 @@ from django.test import (
+     SimpleTestCase,
+     TestCase,
+     TransactionTestCase,
++    ignore_warnings,
+     skipUnlessDBFeature,
+ )
++from django.utils.deprecation import RemovedInDjango2029Warning
+ 
+ from .models import (
+     Award,
+@@ -311,6 +313,8 @@ class Ticket19102Tests(TestCase):
+         self.assertFalse(Login.objects.filter(pk=self.l1.pk).exists())
+         self.assertTrue(Login.objects.filter(pk=self.l2.pk).exists())
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     @skipUnlessDBFeature("update_can_self_select")
+     def test_ticket_19102_extra(self):
+         with self.assertNumQueries(1):
+diff --git a/tests/extra_regress/__init__.py b/tests/extra_regress/__init__.py
+index e69de29bb2..b400264778 100644
+--- a/tests/extra_regress/__init__.py
++++ b/tests/extra_regress/__init__.py
+@@ -0,0 +1,4 @@
++# RemovedInDjango2029Warning: Entire package can be removed once
++# deprecation period ends even if the `tables` option is still supported
++# as it is not covered here in ways that augment the tests in the `queries`
++# test package.
+diff --git a/tests/extra_regress/tests.py b/tests/extra_regress/tests.py
+index 786a1b8a9a..5d5e29ba0b 100644
+--- a/tests/extra_regress/tests.py
++++ b/tests/extra_regress/tests.py
+@@ -1,11 +1,16 @@
+ import datetime
+ 
+ from django.contrib.auth.models import User
+-from django.test import TestCase
++from django.core.exceptions import FieldError
++from django.db.models import Value
++from django.db.models.sql.query import Query
++from django.test import SimpleTestCase, TestCase, ignore_warnings
++from django.utils.deprecation import RemovedInDjango2029Warning
+ 
+ from .models import Order, RevisionableModel, TestObject
+ 
+ 
++@ignore_warnings(category=RemovedInDjango2029Warning)
+ class ExtraRegressTests(TestCase):
+     @classmethod
+     def setUpTestData(cls):
+@@ -469,3 +474,99 @@ class ExtraRegressTests(TestCase):
+         self.assertSequenceEqual(
+             qs.order_by("-second_extra").values_list("first"), [("a",), ("a",)]
+         )
++
++    def test_extra_then_annotate_raises_for_same_alias(self):
++        msg = "Bad argument to annotate(): 'clash' was already registered via extra()."
++        with self.assertRaisesMessage(FieldError, msg):
++            TestObject.objects.extra(select={"clash": "a"}).annotate(clash=Value("a"))
++
++    def test_annotate_then_extra_raises_for_same_alias(self):
++        msg = "Bad argument to extra(): 'clash' was already registered via annotate()."
++        with self.assertRaisesMessage(FieldError, msg):
++            TestObject.objects.annotate(clash=Value("a")).extra(select={"clash": "a"})
++
++    def test_extra_then_extra_does_not_raise_for_same_alias(self):
++        t1 = TestObject.objects.create(first="a", second="b", third="c")
++        qs = TestObject.objects.extra(select={"overwrite": "first"}).extra(
++            select={"overwrite": "second"}
++        )
++        self.assertCountEqual(qs.values_list(), [("b", t1.pk, "a", "b", "c")])
++
++
++class ExtraDeprecationTests(SimpleTestCase):
++    def test_extra_select_deprecation(self):
++        msg = (
++            "extra(select) is deprecated, use annotate(field=RawSQL('%s', <params>)) "
++            "instead."
++        )
++        with self.assertWarnsMessage(RemovedInDjango2029Warning, msg) as ctx:
++            TestObject.objects.extra(select={"field": "%s"}, select_params=(1,))
++        self.assertEqual(ctx.filename, __file__)
++
++    def test_extra_where_deprecation(self):
++        msg = (
++            "extra(where) is deprecated, use "
++            "filter(RawSQL('(foo = %s) AND (bar IS NULL)', <params>, BooleanField())) "
++            "instead."
++        )
++        with self.assertWarnsMessage(RemovedInDjango2029Warning, msg) as ctx:
++            TestObject.objects.extra(where=["foo = %s", "bar IS NULL"], params=(1,))
++        self.assertEqual(ctx.filename, __file__)
++
++    def test_extra_order_by_deprecation(self):
++        msg = (
++            "extra(order_by) is deprecated, use order_by("
++            "RawSQL('extra_regress_testobject.first', ()), "
++            "RawSQL('random()', ()), "
++            "'second', "
++            "RawSQL('extra_regress_testobject.first', ()).desc(), "
++            "RawSQL('random()', ()).desc(), "
++            "'-second') instead."
++        )
++        with self.assertWarnsMessage(RemovedInDjango2029Warning, msg) as ctx:
++            TestObject.objects.extra(
++                order_by=[
++                    "extra_regress_testobject.first",
++                    "random()",
++                    "second",
++                    "-extra_regress_testobject.first",
++                    "-random()",
++                    "-second",
++                ]
++            )
++        self.assertEqual(ctx.filename, __file__)
++
++    def test_query_extra_deprecation_shim(self):
++        query = Query(TestObject)
++        msg = "sql.Query.extra is deprecated and returns an empty dict."
++        with self.assertWarnsMessage(RemovedInDjango2029Warning, msg) as ctx:
++            self.assertEqual(query.extra, {})
++        self.assertEqual(ctx.filename, __file__)
++
++    def test_query_extra_select_deprecation_shim(self):
++        query = Query(TestObject)
++        msg = "sql.Query.extra_select is deprecated and returns an empty dict."
++        with self.assertWarnsMessage(RemovedInDjango2029Warning, msg) as ctx:
++            self.assertEqual(query.extra_select, {})
++        self.assertEqual(ctx.filename, __file__)
++
++    def test_query_extra_select_mask_deprecation_shim(self):
++        query = Query(TestObject)
++        msg = "sql.Query.extra_select_mask is deprecated and returns None."
++        with self.assertWarnsMessage(RemovedInDjango2029Warning, msg) as ctx:
++            self.assertIsNone(query.extra_select_mask)
++        self.assertEqual(ctx.filename, __file__)
++
++    def test_query_set_extra_mask_deprecation_shim(self):
++        query = Query(TestObject)
++        msg = "sql.Query.set_extra_mask is deprecated and is a noop."
++        with self.assertWarnsMessage(RemovedInDjango2029Warning, msg) as ctx:
++            query.set_extra_mask({})
++        self.assertEqual(ctx.filename, __file__)
++
++    def test_query_extra_order_by_deprecation_shim(self):
++        query = Query(TestObject)
++        msg = "sql.Query.extra_order_by is deprecated and returns an empty list."
++        with self.assertWarnsMessage(RemovedInDjango2029Warning, msg) as ctx:
++            self.assertEqual(query.extra_order_by, [])
++        self.assertEqual(ctx.filename, __file__)
+diff --git a/tests/filtered_relation/tests.py b/tests/filtered_relation/tests.py
+index ed224418b7..73e4c25df6 100644
+--- a/tests/filtered_relation/tests.py
++++ b/tests/filtered_relation/tests.py
+@@ -18,8 +18,9 @@ from django.db.models import (
+ )
+ from django.db.models.functions import Concat
+ from django.db.models.lookups import Exact, IStartsWith
+-from django.test import TestCase
++from django.test import TestCase, ignore_warnings
+ from django.test.testcases import skipUnlessDBFeature
++from django.utils.deprecation import RemovedInDjango2029Warning
+ 
+ from .models import (
+     Author,
+@@ -381,6 +382,8 @@ class FilteredRelationTests(TestCase):
+         ).filter(title__contains="outer space")
+         self.assertSequenceEqual(queryset.order_by(alias), [book5, book6])
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra(self):
+         self.assertSequenceEqual(
+             Author.objects.annotate(
+diff --git a/tests/lookup/tests.py b/tests/lookup/tests.py
+index baedc0bb40..2099573ee2 100644
+--- a/tests/lookup/tests.py
++++ b/tests/lookup/tests.py
+@@ -30,9 +30,12 @@ from django.db.models.lookups import (
+     LessThan,
+     LessThanOrEqual,
+ )
+-from django.test import TestCase, skipIfDBFeature, skipUnlessDBFeature
+-from django.test.utils import ignore_warnings, isolate_apps, register_lookup
+-from django.utils.deprecation import RemovedInDjango2028Warning
++from django.test import TestCase, ignore_warnings, skipIfDBFeature, skipUnlessDBFeature
++from django.test.utils import isolate_apps, register_lookup
++from django.utils.deprecation import (
++    RemovedInDjango2028Warning,
++    RemovedInDjango2029Warning,
++)
+ 
+ from .models import (
+     Article,
+@@ -404,6 +407,8 @@ class LookupTests(TestCase):
+             },
+         )
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_in_bulk_values_extra_select_all_fields(self):
+         arts = (
+             Article.objects.extra(select={"marker": "1"}).values().in_bulk([self.a1.pk])
+@@ -732,6 +737,8 @@ class LookupTests(TestCase):
+             ],
+         )
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_values_extra(self):
+         # The values() method works with "extra" fields specified in
+         # extra(select).
+@@ -859,6 +866,8 @@ class LookupTests(TestCase):
+             ],
+         )
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_values_nonexistent_field(self):
+         # However, an exception FieldDoesNotExist will be thrown if you specify
+         # a nonexistent field name in values() (a field that is neither in the
+@@ -971,6 +980,8 @@ class LookupTests(TestCase):
+             ],
+         )
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_values_list_extra(self):
+         self.assertSequenceEqual(
+             Article.objects.extra(select={"id_plus_one": "id+1"})
+diff --git a/tests/many_to_one/tests.py b/tests/many_to_one/tests.py
+index 57c41fce2e..66303ad178 100644
+--- a/tests/many_to_one/tests.py
++++ b/tests/many_to_one/tests.py
+@@ -8,7 +8,8 @@ from django.core.exceptions import (
+ )
+ from django.db import IntegrityError, models, transaction
+ from django.db.models import FETCH_PEERS, FETCH_RAISE
+-from django.test import TestCase
++from django.test import TestCase, ignore_warnings
++from django.utils.deprecation import RemovedInDjango2029Warning
+ from django.utils.translation import gettext_lazy
+ 
+ from .models import (
+@@ -327,6 +328,8 @@ class ManyToOneTests(TestCase):
+             queryset.query.get_compiler(queryset.db).as_sql()[0].count("INNER JOIN"), 1
+         )
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_joined_extra(self):
+         new_article1 = self.r.article_set.create(
+             headline="John's second story",
+@@ -589,13 +592,17 @@ class ManyToOneTests(TestCase):
+         reporter_fields = ", ".join(sorted(f.name for f in Reporter._meta.get_fields()))
+         with self.assertRaisesMessage(FieldError, expected_message % reporter_fields):
+             Article.objects.values_list("reporter__notafield")
+-        article_fields = ", ".join(
+-            ["EXTRA"] + sorted(f.name for f in Article._meta.get_fields())
+-        )
+-        with self.assertRaisesMessage(FieldError, expected_message % article_fields):
+-            Article.objects.extra(select={"EXTRA": "EXTRA_SELECT"}).values_list(
+-                "notafield"
++        # Entire block can be removed once deprecation period ends.
++        with ignore_warnings(category=RemovedInDjango2029Warning):
++            article_fields = ", ".join(
++                ["EXTRA"] + sorted(f.name for f in Article._meta.get_fields())
+             )
++            with self.assertRaisesMessage(
++                FieldError, expected_message % article_fields
++            ):
++                Article.objects.extra(select={"EXTRA": "EXTRA_SELECT"}).values_list(
++                    "notafield"
++                )
+ 
+     def test_fk_assignment_and_related_object_cache(self):
+         # Tests of ForeignKey assignment and the related-object cache (see
+diff --git a/tests/ordering/tests.py b/tests/ordering/tests.py
+index 1ab332f704..a84c7fb7cc 100644
+--- a/tests/ordering/tests.py
++++ b/tests/ordering/tests.py
+@@ -18,7 +18,8 @@ from django.db.models import (
+     When,
+ )
+ from django.db.models.functions import Length, Upper
+-from django.test import SimpleTestCase, TestCase
++from django.test import SimpleTestCase, TestCase, ignore_warnings
++from django.utils.deprecation import RemovedInDjango2029Warning
+ 
+ from .models import (
+     Article,
+@@ -340,6 +341,8 @@ class OrderingTests(TestCase):
+         with self.assertRaisesMessage(TypeError, msg):
+             qs.last()
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_ordering(self):
+         """
+         Ordering can be based on fields included from an 'extra' clause
+@@ -357,6 +360,8 @@ class OrderingTests(TestCase):
+             attrgetter("headline"),
+         )
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_ordering_quoting(self):
+         """
+         If the extra clause uses an SQL keyword for a name, it will be
+@@ -375,6 +380,8 @@ class OrderingTests(TestCase):
+             attrgetter("headline"),
+         )
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_ordering_with_table_name(self):
+         self.assertQuerySetEqual(
+             Article.objects.extra(order_by=["ordering_article.headline"]),
+diff --git a/tests/queries/test_qs_combinators.py b/tests/queries/test_qs_combinators.py
+index d7ec4d55c3..2929cdf210 100644
+--- a/tests/queries/test_qs_combinators.py
++++ b/tests/queries/test_qs_combinators.py
+@@ -14,7 +14,8 @@ from django.db.models import (
+ )
+ from django.db.models.functions import Cast, Mod
+ from django.test import TestCase, skipIfDBFeature, skipUnlessDBFeature
+-from django.test.utils import CaptureQueriesContext
++from django.test.utils import CaptureQueriesContext, ignore_warnings
++from django.utils.deprecation import RemovedInDjango2029Warning
+ 
+ from .models import (
+     Annotation,
+@@ -320,6 +321,8 @@ class QuerySetSetOperationTests(TestCase):
+         )
+         self.assertCountEqual(qs1.union(qs2), [(1, 0), (0, 2)])
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_union_with_extra_and_values_list(self):
+         qs1 = (
+             Number.objects.filter(num=1)
+@@ -488,6 +491,8 @@ class QuerySetSetOperationTests(TestCase):
+             [reserved_name.pk],
+         )
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_union_multiple_models_with_values_list_and_order_by_extra_select(self):
+         reserved_name = ReservedName.objects.create(name="rn1", order=0)
+         qs1 = Celebrity.objects.extra(select={"extra_name": "name"})
+diff --git a/tests/queries/tests.py b/tests/queries/tests.py
+index 8abff323a3..8419071e63 100644
+--- a/tests/queries/tests.py
++++ b/tests/queries/tests.py
+@@ -8,13 +8,16 @@ from operator import attrgetter
+ from django.core.exceptions import EmptyResultSet, FieldError, FullResultSet
+ from django.db import DEFAULT_DB_ALIAS, connection
+ from django.db.models import CharField, Count, Exists, F, Max, OuterRef, Q
+-from django.db.models.expressions import RawSQL
++from django.db.models.expressions import OrderBy, RawSQL
+ from django.db.models.functions import ExtractYear, Length, LTrim
+ from django.db.models.sql.constants import LOUTER
+ from django.db.models.sql.where import AND, OR, NothingNode, WhereNode
+ from django.test import SimpleTestCase, TestCase, skipUnlessDBFeature
+ from django.test.utils import CaptureQueriesContext, ignore_warnings, register_lookup
+-from django.utils.deprecation import RemovedInDjango2028Warning
++from django.utils.deprecation import (
++    RemovedInDjango2028Warning,
++    RemovedInDjango2029Warning,
++)
+ 
+ from .models import (
+     FK1,
+@@ -329,26 +332,28 @@ class Queries1Tests(TestCase):
+             .count(),
+             4,
+         )
+-        self.assertEqual(
+-            (
+-                Item.objects.exclude(name="two")
+-                .extra(select={"foo": "%s"}, select_params=(1,))
+-                .values("creator", "name", "foo")
+-                .distinct()
+-                .count()
+-            ),
+-            4,
+-        )
+-        self.assertEqual(
+-            (
+-                Item.objects.exclude(name="two")
+-                .extra(select={"foo": "%s"}, select_params=(1,))
+-                .values("creator", "name")
+-                .distinct()
+-                .count()
+-            ),
+-            4,
+-        )
++        # Entire block can be removed once deprecation period ends.
++        with ignore_warnings(category=RemovedInDjango2029Warning):
++            self.assertEqual(
++                (
++                    Item.objects.exclude(name="two")
++                    .extra(select={"foo": "%s"}, select_params=(1,))
++                    .values("creator", "name", "foo")
++                    .distinct()
++                    .count()
++                ),
++                4,
++            )
++            self.assertEqual(
++                (
++                    Item.objects.exclude(name="two")
++                    .extra(select={"foo": "%s"}, select_params=(1,))
++                    .values("creator", "name")
++                    .distinct()
++                    .count()
++                ),
++                4,
++            )
+         xx.delete()
+ 
+     def test_ticket7323(self):
+@@ -599,6 +604,8 @@ class Queries1Tests(TestCase):
+         with self.assertRaisesMessage(TypeError, msg):
+             Author.objects.all() | Tag.objects.all()
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_ticket3141(self):
+         self.assertEqual(Author.objects.extra(select={"foo": "1"}).count(), 4)
+         self.assertEqual(
+@@ -759,6 +766,8 @@ class Queries1Tests(TestCase):
+             datetime.datetime(2007, 12, 19, 0, 0),
+         )
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_tickets_7087_12242(self):
+         # Dates with extra select columns
+         self.assertSequenceEqual(
+@@ -906,6 +915,8 @@ class Queries1Tests(TestCase):
+             self.assertSequenceEqual(q.defer("meal"), [])
+             self.assertSequenceEqual(q.only("meal"), [])
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_ticket7235_extra(self):
+         Eaten.objects.create(meal="m")
+         q = Eaten.objects.none()
+@@ -1870,7 +1881,19 @@ class Queries5Tests(TestCase):
+             [self.rank1, self.rank2, self.rank3],
+         )
+ 
+-    def test_ordering_with_extra(self):
++    def test_order_with_extra_tables(self):
++        # Ordering of extra(tables) is possible and can be mixed with
++        # model fields field references in order_by().
++        self.assertSequenceEqual(
++            Ranking.objects.extra(tables=["django_site"]).order_by(
++                OrderBy(RawSQL("django_site.id", ()), descending=True), "rank"
++            ),
++            [self.rank1, self.rank2, self.rank3],
++        )
++
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
++    def test_ordering_with_extra_order_by(self):
+         # Ordering of extra() pieces is possible, too and you can mix extra
+         # fields and model fields in the ordering.
+         self.assertSequenceEqual(
+@@ -1895,6 +1918,8 @@ class Queries5Tests(TestCase):
+         dicts = qs.values("id", "rank").order_by("id")
+         self.assertEqual([d["rank"] for d in dicts], [2, 1, 3])
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_ticket7256(self):
+         # An empty values() call includes all aliases, including those from an
+         # extra()
+@@ -1967,6 +1992,8 @@ class Queries5Tests(TestCase):
+             [self.n1, self.n2],
+         )
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_select_literal_percent_s(self):
+         # Allow %%s to escape select clauses
+         self.assertEqual(Note.objects.extra(select={"foo": "'%%s'"})[0].foo, "%s")
+@@ -1977,6 +2004,8 @@ class Queries5Tests(TestCase):
+             Note.objects.extra(select={"foo": "'bar %%s'"})[0].foo, "bar %s"
+         )
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_select_alias_sql_injection(self):
+         msg = (
+             "Column aliases cannot contain whitespace characters, hashes, "
+@@ -2369,6 +2398,8 @@ class QuerysetOrderedTests(unittest.TestCase):
+     def test_empty_queryset(self):
+         self.assertIs(Annotation.objects.none().ordered, True)
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_order_by_extra(self):
+         self.assertIs(Annotation.objects.extra(order_by=["id"]).ordered, True)
+ 
+@@ -2708,6 +2739,8 @@ class ValuesQuerysetTests(TestCase):
+         value = Number.objects.values_list(F("num"), F("num")).get()
+         self.assertEqual(value, (72, 72))
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_values(self):
+         # testing for ticket 14930 issues
+         qs = Number.objects.extra(
+@@ -2718,6 +2751,8 @@ class ValuesQuerysetTests(TestCase):
+         qs = qs.values("num")
+         self.assertSequenceEqual(qs, [{"num": 72}])
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_values_order_twice(self):
+         # testing for ticket 14930 issues
+         qs = Number.objects.extra(
+@@ -2727,6 +2762,8 @@ class ValuesQuerysetTests(TestCase):
+         qs = qs.values("num")
+         self.assertSequenceEqual(qs, [{"num": 72}])
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_values_order_multiple(self):
+         # Postgres doesn't allow constants in order by, so check for that.
+         qs = Number.objects.extra(
+@@ -2740,6 +2777,8 @@ class ValuesQuerysetTests(TestCase):
+         qs = qs.values("num")
+         self.assertSequenceEqual(qs, [{"num": 72}])
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_values_order_in_extra(self):
+         # testing for ticket 14930 issues
+         qs = Number.objects.extra(
+@@ -2748,6 +2787,8 @@ class ValuesQuerysetTests(TestCase):
+         )
+         qs = qs.values("num")
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_select_params_values_order_in_extra(self):
+         # testing for 23259 issue
+         qs = Number.objects.extra(
+@@ -2759,6 +2800,8 @@ class ValuesQuerysetTests(TestCase):
+         qs = qs.values("num")
+         self.assertSequenceEqual(qs, [{"num": 72}])
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_multiple_select_params_values_order_by(self):
+         # testing for 23259 issue
+         qs = Number.objects.extra(
+@@ -2770,6 +2813,8 @@ class ValuesQuerysetTests(TestCase):
+         qs = qs.values("num")
+         self.assertSequenceEqual(qs, [])
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_extra_values_list(self):
+         # testing for ticket 14930 issues
+         qs = Number.objects.extra(select={"value_plus_one": "num+1"})
+@@ -2777,6 +2822,8 @@ class ValuesQuerysetTests(TestCase):
+         qs = qs.values_list("num")
+         self.assertSequenceEqual(qs, [(72,)])
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_flat_extra_values_list(self):
+         # testing for ticket 14930 issues
+         qs = Number.objects.extra(select={"value_plus_one": "num+1"})
+@@ -2798,6 +2845,8 @@ class ValuesQuerysetTests(TestCase):
+         with self.assertRaisesMessage(TypeError, msg):
+             Number.objects.values_list("num", flat=True, named=True)
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_named_values_list_bad_field_name(self):
+         msg = "Type names and field names must be valid identifiers: '1'"
+         with self.assertRaisesMessage(ValueError, msg):
+@@ -2805,6 +2854,8 @@ class ValuesQuerysetTests(TestCase):
+                 "1", named=True
+             ).first()
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_named_values_list_with_fields(self):
+         qs = Number.objects.extra(select={"num2": "num+1"}).annotate(Count("id"))
+         values = qs.values_list("num", "num2", named=True).first()
+@@ -2813,6 +2864,8 @@ class ValuesQuerysetTests(TestCase):
+         self.assertEqual(values.num, 72)
+         self.assertEqual(values.num2, 73)
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_named_values_list_without_fields(self):
+         qs = Number.objects.extra(select={"num2": "num+1"}).annotate(Count("id"))
+         values = qs.values_list(named=True).first()
+@@ -3006,6 +3059,8 @@ class WeirdQuerysetSlicingTests(TestCase):
+             self.assertQuerySetEqual(Article.objects.values_list()[n:n], [])
+ 
+ 
++# Entire testcase can be removed once deprecation period ends.
++@ignore_warnings(category=RemovedInDjango2029Warning)
+ class EscapingTests(TestCase):
+     def test_ticket_7302(self):
+         # Reserved names are appropriately escaped
+diff --git a/tests/schema/tests.py b/tests/schema/tests.py
+index b761ef9332..69d3a9297d 100644
+--- a/tests/schema/tests.py
++++ b/tests/schema/tests.py
+@@ -55,6 +55,7 @@ from django.db.models import (
+     UUIDField,
+     Value,
+ )
++from django.db.models.expressions import RawSQL
+ from django.db.models.fields.json import KT, KeyTextTransform
+ from django.db.models.functions import (
+     Abs,
+@@ -924,7 +925,9 @@ class SchemaTests(TransactionTestCase):
+             field_type, connection.features.introspected_field_types["IntegerField"]
+         )
+         # Make sure the values were transformed correctly
+-        self.assertEqual(Author.objects.extra(where=["thing = 1"]).count(), 2)
++        self.assertEqual(
++            Author.objects.filter(RawSQL("thing = %s", (1,), BooleanField())).count(), 2
++        )
+ 
+     def test_add_field_o2o_nullable(self):
+         with connection.schema_editor() as editor:
+diff --git a/tests/select_related/tests.py b/tests/select_related/tests.py
+index 3a4b040f64..35631ace5c 100644
+--- a/tests/select_related/tests.py
++++ b/tests/select_related/tests.py
+@@ -2,9 +2,12 @@ import gc
+ 
+ from django.core.exceptions import FieldError
+ from django.db.models import FETCH_PEERS
+-from django.test import SimpleTestCase, TestCase
+-from django.test.utils import garbage_collect, ignore_warnings, requires_gil
+-from django.utils.deprecation import RemovedInDjango2028Warning
++from django.test import SimpleTestCase, TestCase, ignore_warnings
++from django.test.utils import garbage_collect, requires_gil
++from django.utils.deprecation import (
++    RemovedInDjango2028Warning,
++    RemovedInDjango2029Warning,
++)
+ 
+ from .models import (
+     Bookmark,
+@@ -153,6 +156,8 @@ class SelectRelatedTests(TestCase):
+                 sorted(orders), ["Agaricales", "Diptera", "Fabales", "Primates"]
+             )
+ 
++    # Entire test can be removed once deprecation period ends.
++    @ignore_warnings(category=RemovedInDjango2029Warning)
+     def test_select_related_with_extra(self):
+         s = (
+             Species.objects.all()

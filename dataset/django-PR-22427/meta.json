@@ -1,0 +1,75 @@
+{
+  "pr_number": 22427,
+  "pr_title": "Fixed #37574 -- Handled a missing package in DJANGO_SETTINGS_MODULE.",
+  "merged_at": "2026-12-10T14:32:35Z",
+  "merge_commit_sha": "1d2ebc1a6649140abc35c23ed390010f7fe76779",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "1d2ebc1a6649140abc35c23ed390010f7fe76779"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37574
+    ],
+    "refs": []
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/conf/__init__.py"
+    ],
+    "tests": [
+      "tests/admin_scripts/tests.py",
+      "tests/settings_tests/tests.py"
+    ],
+    "docs_excluded_from_patch": []
+  },
+  "collected_at": "2026-12-17T09:14:38+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:37:24+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "admin_scripts.tests",
+      "settings_tests.tests"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 144.3,
+      "after": 144.9,
+      "after2": 145.0
+    },
+    "counts": {
+      "before": {
+        "PASSED": 296,
+        "FAILED": 3
+      },
+      "after": {
+        "PASSED": 299
+      },
+      "after2": {
+        "PASSED": 299
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 3,
+    "num_pass_to_pass": 296
+  },
+  "trac_ticket": {
+    "id": "37574",
+    "summary": "Management commands with requires_settings = False crash when DJANGO_SETTINGS_MODULE's package is missing",
+    "type": "Bug",
+    "component": "Core (Management commands)",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "dev",
+    "fetched_at": "2026-12-17T09:48:28+00:00"
+  }
+}

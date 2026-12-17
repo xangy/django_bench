@@ -4,5 +4,6 @@
 __pycache__/
 *.pyc
 dataset/.tmp-*
-.claude/settings.local.json
+.claude/
 logs/
+dist/

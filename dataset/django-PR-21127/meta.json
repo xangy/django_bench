@@ -1,0 +1,76 @@
+{
+  "pr_number": 21127,
+  "pr_title": "Fixed #20151 -- Made ModelAdmin.get_deleted_objects() check delete permissions of unregistered models.",
+  "merged_at": "2026-12-08T09:10:35Z",
+  "merge_commit_sha": "81cf005f834a2c3fecadd11797749894838f2570",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "81cf005f834a2c3fecadd11797749894838f2570"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      20151
+    ],
+    "refs": []
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/contrib/admin/utils.py"
+    ],
+    "tests": [
+      "tests/modeladmin/tests.py"
+    ],
+    "docs_excluded_from_patch": [
+      "docs/ref/contrib/admin/index.txt",
+      "docs/releases/6.2.txt"
+    ]
+  },
+  "collected_at": "2026-12-17T09:14:46+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:36:02+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "modeladmin.tests"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 2.5,
+      "after": 2.0,
+      "after2": 2.0
+    },
+    "counts": {
+      "before": {
+        "PASSED": 49,
+        "FAILED": 1
+      },
+      "after": {
+        "PASSED": 50
+      },
+      "after2": {
+        "PASSED": 50
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 1,
+    "num_pass_to_pass": 49
+  },
+  "trac_ticket": {
+    "id": "20151",
+    "summary": "get_deleted_objects does not check permissions on proxy model objects without ModelAdmin",
+    "type": "Bug",
+    "component": "contrib.admin",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "1.5",
+    "fetched_at": "2026-12-17T09:48:18+00:00"
+  }
+}

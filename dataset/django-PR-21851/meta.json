@@ -1,0 +1,87 @@
+{
+  "pr_number": 21851,
+  "pr_title": "Fixed #37304 -- Prevented serializing local classes in migrations.",
+  "merged_at": "2026-12-07T21:56:42Z",
+  "merge_commit_sha": "16a253bfbad6e5f0029264847e8c291707f0d52a",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "16a253bfbad6e5f0029264847e8c291707f0d52a"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37304
+    ],
+    "refs": []
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/db/migrations/serializer.py"
+    ],
+    "tests": [
+      "tests/migrations/test_writer.py"
+    ],
+    "docs_excluded_from_patch": []
+  },
+  "collected_at": "2026-12-17T09:14:48+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:36:16+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "migrations.test_writer"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 1.9,
+      "after": 1.9,
+      "after2": 1.8
+    },
+    "counts": {
+      "before": {
+        "PASSED": 72,
+        "SKIPPED": 2,
+        "FAILED": 1
+      },
+      "after": {
+        "PASSED": 73,
+        "SKIPPED": 2
+      },
+      "after2": {
+        "PASSED": 73,
+        "SKIPPED": 2
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [
+      "Cannot serialize class %r: local classes cannot be imported."
+    ],
+    "before_missing_names": [],
+    "interface_dependent": true,
+    "status": "valid",
+    "num_fail_to_pass": 1,
+    "num_pass_to_pass": 72
+  },
+  "trac_ticket": {
+    "id": "37304",
+    "summary": "Incorrect migration generated when a JSONField have a local scope defined Decoder",
+    "type": "Bug",
+    "component": "Migrations",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "6.1",
+    "fetched_at": "2026-12-17T11:19:52+00:00"
+  },
+  "problem_statement_check": {
+    "names_mentioned": [],
+    "names_missing": [],
+    "messages_mentioned": [
+      "Cannot serialize class %r: local classes cannot be imported."
+    ],
+    "messages_missing": []
+  },
+  "interface_note": "- `MigrationWriter.serialize()` of a class defined in a local scope (its `__qualname__` contains `<locals>`) must raise `ValueError` with the message \"Cannot serialize class '<ClassName>': local classes cannot be imported.\" (e.g. \"Cannot serialize class 'LocalClass': local classes cannot be imported.\")"
+}

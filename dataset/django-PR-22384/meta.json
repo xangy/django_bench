@@ -1,0 +1,81 @@
+{
+  "pr_number": 22384,
+  "pr_title": "Fixed #37520 -- Preserved NULL when negating nullable boolean expressions.",
+  "merged_at": "2026-12-02T05:02:00Z",
+  "merge_commit_sha": "84bc44fe170cc08106eda73f3a383a39c643d888",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "84bc44fe170cc08106eda73f3a383a39c643d888"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37520
+    ],
+    "refs": []
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/db/models/expressions.py"
+    ],
+    "tests": [
+      "tests/expressions/tests.py"
+    ],
+    "docs_excluded_from_patch": [
+      "docs/releases/6.1.4.txt"
+    ]
+  },
+  "collected_at": "2026-12-17T09:14:55+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:37:04+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "expressions.tests"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 2.6,
+      "after": 2.2,
+      "after2": 2.0
+    },
+    "counts": {
+      "before": {
+        "PASSED": 203,
+        "SKIPPED": 2,
+        "XFAIL": 1,
+        "FAILED": 1
+      },
+      "after": {
+        "PASSED": 204,
+        "SKIPPED": 2,
+        "XFAIL": 1
+      },
+      "after2": {
+        "PASSED": 204,
+        "SKIPPED": 2,
+        "XFAIL": 1
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 1,
+    "num_pass_to_pass": 203
+  },
+  "trac_ticket": {
+    "id": "37520",
+    "summary": "~F() on a nullable BooleanField maps NULL to False on SQLite",
+    "type": "Bug",
+    "component": "Database layer (models, ORM)",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "6.1",
+    "fetched_at": "2026-12-17T09:48:26+00:00"
+  }
+}

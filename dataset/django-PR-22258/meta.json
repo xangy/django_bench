@@ -1,0 +1,76 @@
+{
+  "pr_number": 22258,
+  "pr_title": "Fixed #36307 -- Added a depth argument to the naturaltime template filter.",
+  "merged_at": "2026-12-10T15:05:00Z",
+  "merge_commit_sha": "ef0196228539ed15c84f3d84c0ce902839c83d33",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "ef0196228539ed15c84f3d84c0ce902839c83d33"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      36307
+    ],
+    "refs": []
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/contrib/humanize/templatetags/humanize.py"
+    ],
+    "tests": [
+      "tests/humanize_tests/tests.py"
+    ],
+    "docs_excluded_from_patch": [
+      "docs/ref/contrib/humanize.txt",
+      "docs/releases/6.2.txt"
+    ]
+  },
+  "collected_at": "2026-12-17T09:14:36+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:36:32+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "humanize_tests.tests"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 1.9,
+      "after": 1.7,
+      "after2": 1.6
+    },
+    "counts": {
+      "before": {
+        "PASSED": 15,
+        "FAILED": 1
+      },
+      "after": {
+        "PASSED": 16
+      },
+      "after2": {
+        "PASSED": 16
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 1,
+    "num_pass_to_pass": 15
+  },
+  "trac_ticket": {
+    "id": "36307",
+    "summary": "Support passing depth to naturaltime, timesince and timeuntil filters",
+    "type": "New feature",
+    "component": "Template system",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "dev",
+    "fetched_at": "2026-12-17T09:48:22+00:00"
+  }
+}

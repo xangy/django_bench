@@ -1,0 +1,76 @@
+{
+  "pr_number": 22331,
+  "pr_title": "Fixed #37479 -- Made async signal receivers run sequentially.",
+  "merged_at": "2026-12-07T12:48:29Z",
+  "merge_commit_sha": "5af01c5de62d33bbe407e02ece4c8f8f2b7b5dde",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "5af01c5de62d33bbe407e02ece4c8f8f2b7b5dde"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37479
+    ],
+    "refs": []
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/dispatch/dispatcher.py"
+    ],
+    "tests": [
+      "tests/signals/tests.py"
+    ],
+    "docs_excluded_from_patch": [
+      "docs/releases/6.2.txt",
+      "docs/topics/signals.txt"
+    ]
+  },
+  "collected_at": "2026-12-17T09:14:51+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:36:44+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "signals.tests"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 2.6,
+      "after": 2.5,
+      "after2": 2.2
+    },
+    "counts": {
+      "before": {
+        "PASSED": 34,
+        "FAILED": 4
+      },
+      "after": {
+        "PASSED": 38
+      },
+      "after2": {
+        "PASSED": 38
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 4,
+    "num_pass_to_pass": 34
+  },
+  "trac_ticket": {
+    "id": "37479",
+    "summary": "Run async signal receivers sequentially",
+    "type": "Cleanup/optimization",
+    "component": "Core (Other)",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "6.1",
+    "fetched_at": "2026-12-17T09:48:23+00:00"
+  }
+}

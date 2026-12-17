@@ -1,0 +1,76 @@
+{
+  "pr_number": 22326,
+  "pr_title": "Fixed #37480 -- Corrected FieldError for annotations masked by values().",
+  "merged_at": "2026-12-07T16:58:41Z",
+  "merge_commit_sha": "2f9b2a6bb04f93e9226d9ebed80da19745049551",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "2f9b2a6bb04f93e9226d9ebed80da19745049551"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37480
+    ],
+    "refs": []
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/db/models/sql/query.py"
+    ],
+    "tests": [
+      "tests/annotations/tests.py"
+    ],
+    "docs_excluded_from_patch": []
+  },
+  "collected_at": "2026-12-17T09:14:50+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:36:44+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "annotations.tests"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 2.4,
+      "after": 2.3,
+      "after2": 2.3
+    },
+    "counts": {
+      "before": {
+        "PASSED": 97,
+        "SKIPPED": 3,
+        "FAILED": 3
+      },
+      "after": {
+        "PASSED": 100,
+        "SKIPPED": 3
+      },
+      "after2": {
+        "PASSED": 100,
+        "SKIPPED": 3
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 3,
+    "num_pass_to_pass": 97
+  },
+  "trac_ticket": {
+    "id": "37480",
+    "summary": "FieldError for annotation excluded by previous values() call incorrectly refers to unpromoted alias",
+    "type": "Cleanup/optimization",
+    "component": "Database layer (models, ORM)",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "6.1",
+    "fetched_at": "2026-12-17T09:48:23+00:00"
+  }
+}

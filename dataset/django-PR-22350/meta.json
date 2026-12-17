@@ -1,0 +1,76 @@
+{
+  "pr_number": 22350,
+  "pr_title": "Fixed #37352 -- Made ServerFormatter.uses_server_time() style-agnostic.",
+  "merged_at": "2026-12-07T19:17:48Z",
+  "merge_commit_sha": "6016ff95f8e67cea25dd3161aeb895bc5eab19d7",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "14f856a279c863a9152bb625705f8320694ba49e",
+    "6016ff95f8e67cea25dd3161aeb895bc5eab19d7"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37352
+    ],
+    "refs": [
+      37352
+    ]
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/utils/log.py"
+    ],
+    "tests": [
+      "tests/logging_tests/tests.py"
+    ],
+    "docs_excluded_from_patch": []
+  },
+  "collected_at": "2026-12-17T09:14:49+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:36:52+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "logging_tests.tests"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 4.0,
+      "after": 3.8,
+      "after2": 4.1
+    },
+    "counts": {
+      "before": {
+        "PASSED": 63,
+        "FAILED": 1
+      },
+      "after": {
+        "PASSED": 64
+      },
+      "after2": {
+        "PASSED": 64
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 1,
+    "num_pass_to_pass": 63
+  },
+  "trac_ticket": {
+    "id": "37352",
+    "summary": "ServerFormatter changed incompatibly in Django 2.1",
+    "type": "Bug",
+    "component": "Utilities",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "2.1",
+    "fetched_at": "2026-12-17T09:48:24+00:00"
+  }
+}

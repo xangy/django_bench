@@ -1,0 +1,87 @@
+{
+  "pr_number": 22262,
+  "pr_title": "Fixed #37498 -- Improved GEOSGeometry.tuple performance.",
+  "merged_at": "2026-12-09T23:04:48Z",
+  "merge_commit_sha": "6cd96370d22133618e6438ed5996785e8f42d95b",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "babdecf8e14b1424ebb52376e2af0adae3043364",
+    "b99dedca4c55290cee5aeca27399a79b8476e59c",
+    "0b6188682a3bbf9dec8e7ca7764f8a63a753104b",
+    "6cd96370d22133618e6438ed5996785e8f42d95b"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37498
+    ],
+    "refs": [
+      37498
+    ]
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/contrib/gis/geos/collections.py",
+      "django/contrib/gis/geos/coordseq.py",
+      "django/contrib/gis/geos/linestring.py",
+      "django/contrib/gis/geos/point.py",
+      "django/contrib/gis/geos/polygon.py",
+      "django/contrib/gis/geos/prototypes/__init__.py",
+      "django/contrib/gis/geos/prototypes/coordseq.py"
+    ],
+    "tests": [
+      "tests/gis_tests/geos_tests/test_geos.py"
+    ],
+    "docs_excluded_from_patch": []
+  },
+  "collected_at": "2026-12-17T09:14:41+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:36:38+00:00",
+    "database": "spatialite",
+    "test_labels": [
+      "gis_tests.geos_tests.test_geos"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 2.2,
+      "after": 2.0,
+      "after2": 2.0
+    },
+    "counts": {
+      "before": {
+        "PASSED": 88,
+        "SKIPPED": 1
+      },
+      "after": {
+        "PASSED": 88,
+        "SKIPPED": 1
+      },
+      "after2": {
+        "PASSED": 88,
+        "SKIPPED": 1
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "dropped",
+    "reason": "empty_f2p",
+    "num_fail_to_pass": 0,
+    "num_pass_to_pass": 88
+  },
+  "trac_ticket": {
+    "id": "37498",
+    "summary": "Improve GEOSGeometry.tuple performance",
+    "type": "Cleanup/optimization",
+    "component": "GIS",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "dev",
+    "fetched_at": "2026-12-17T09:48:22+00:00"
+  }
+}

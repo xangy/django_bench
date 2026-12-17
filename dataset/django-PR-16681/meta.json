@@ -1,0 +1,163 @@
+{
+  "pr_number": 16681,
+  "pr_title": "Fixed #37373 -- Deprecated QuerySet.extra(select, where, order_by).",
+  "merged_at": "2026-12-09T13:18:49Z",
+  "merge_commit_sha": "0d27781fae8fc6b2c2abdd859191559b184f6e68",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "8d399eda7fb05662207728804aece75a31e37577",
+    "8c323bbc62fae0ed91d797aec01709fe58cf32ab",
+    "775ec034c9592ac994cea2b80abdc8575cf2244f",
+    "0d27781fae8fc6b2c2abdd859191559b184f6e68"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37373
+    ],
+    "refs": [
+      37373,
+      5929
+    ]
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/db/models/fields/related_descriptors.py",
+      "django/db/models/query.py",
+      "django/db/models/sql/compiler.py",
+      "django/db/models/sql/query.py",
+      "django/db/models/sql/where.py"
+    ],
+    "tests": [
+      "tests/aggregation/tests.py",
+      "tests/aggregation_regress/tests.py",
+      "tests/annotations/tests.py",
+      "tests/backends/tests.py",
+      "tests/basic/tests.py",
+      "tests/defer/tests.py",
+      "tests/delete_regress/tests.py",
+      "tests/extra_regress/__init__.py",
+      "tests/extra_regress/tests.py",
+      "tests/filtered_relation/tests.py",
+      "tests/lookup/tests.py",
+      "tests/many_to_one/tests.py",
+      "tests/ordering/tests.py",
+      "tests/queries/test_qs_combinators.py",
+      "tests/queries/tests.py",
+      "tests/schema/tests.py",
+      "tests/select_related/tests.py"
+    ],
+    "docs_excluded_from_patch": [
+      "docs/internals/deprecation.txt",
+      "docs/ref/models/querysets.txt",
+      "docs/releases/6.2.txt"
+    ]
+  },
+  "collected_at": "2026-12-17T09:14:44+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:36:02+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "aggregation.tests",
+      "aggregation_regress.tests",
+      "annotations.tests",
+      "backends.tests",
+      "basic.tests",
+      "defer.tests",
+      "delete_regress.tests",
+      "extra_regress",
+      "filtered_relation.tests",
+      "lookup.tests",
+      "many_to_one.tests",
+      "ordering.tests",
+      "queries.test_qs_combinators",
+      "queries.tests",
+      "schema.tests",
+      "select_related.tests"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 8.4,
+      "after": 7.9,
+      "after2": 7.4
+    },
+    "counts": {
+      "before": {
+        "PASSED": 1428,
+        "SKIPPED": 85,
+        "FAILED": 10,
+        "XFAIL": 1
+      },
+      "after": {
+        "PASSED": 1438,
+        "SKIPPED": 85,
+        "XFAIL": 1
+      },
+      "after2": {
+        "PASSED": 1438,
+        "SKIPPED": 85,
+        "XFAIL": 1
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [
+      "extra",
+      "extra_select_mask",
+      "extra_order_by"
+    ],
+    "asserted_messages": [
+      "Bad argument to annotate(): {alias!r} was already",
+      "registered via extra().",
+      "Bad argument to extra(): {name!r} was already",
+      "registered via annotate().",
+      "extra(select) is deprecated, use annotate({annotate_repr}) instead.",
+      "extra(order_by) is deprecated, use order_by({order_by_repr})",
+      "sql.Query.extra is deprecated and returns an empty dict.",
+      "sql.Query.extra_select is deprecated and returns an empty dict.",
+      "sql.Query.extra_select_mask is deprecated and returns None.",
+      "sql.Query.set_extra_mask is deprecated and is a noop.",
+      "sql.Query.extra_order_by is deprecated and returns an empty list."
+    ],
+    "before_missing_names": [],
+    "interface_dependent": true,
+    "status": "valid",
+    "num_fail_to_pass": 10,
+    "num_pass_to_pass": 1428
+  },
+  "trac_ticket": {
+    "id": "37373",
+    "summary": "Deprecate QuerySet.extra(select, where, order_by)",
+    "type": "Cleanup/optimization",
+    "component": "Database layer (models, ORM)",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "6.1",
+    "fetched_at": "2026-12-17T11:19:49+00:00"
+  },
+  "problem_statement_check": {
+    "names_mentioned": [
+      "extra",
+      "extra_select_mask",
+      "extra_order_by"
+    ],
+    "names_missing": [],
+    "messages_mentioned": [
+      "Bad argument to annotate(): {alias!r} was already",
+      "registered via extra().",
+      "Bad argument to extra(): {name!r} was already",
+      "registered via annotate().",
+      "extra(select) is deprecated, use annotate({annotate_repr}) instead.",
+      "extra(order_by) is deprecated, use order_by({order_by_repr})",
+      "sql.Query.extra is deprecated and returns an empty dict.",
+      "sql.Query.extra_select is deprecated and returns an empty dict.",
+      "sql.Query.extra_select_mask is deprecated and returns None.",
+      "sql.Query.set_extra_mask is deprecated and is a noop.",
+      "sql.Query.extra_order_by is deprecated and returns an empty list."
+    ],
+    "messages_missing": []
+  },
+  "interface_note": "- Use the existing `django.utils.deprecation.RemovedInDjango2029Warning`. Warnings must be attributed to the caller's code, not to a frame inside Django.\n- `QuerySet.extra(select=...)` warns \"extra(select) is deprecated, use annotate(<members>) instead.\", with one `<alias>=RawSQL(<sql>, <params>)` member per select entry joined by \", \", where `<sql>` is the repr() of the SQL string and `<params>` is that literal text. Example: `extra(select={\"field\": \"%s\"}, select_params=(1,))` -> \"extra(select) is deprecated, use annotate(field=RawSQL('%s', <params>)) instead.\"\n- `QuerySet.extra(where=...)` warns \"extra(where) is deprecated, use filter(RawSQL(<sql>, <params>, BooleanField())) instead.\", where `<sql>` is the repr() of the where clauses, each wrapped in parentheses and joined with \" AND \". Example: `extra(where=[\"foo = %s\", \"bar IS NULL\"], params=(1,))` -> \"extra(where) is deprecated, use filter(RawSQL('(foo = %s) AND (bar IS NULL)', <params>, BooleanField())) instead.\"\n- `QuerySet.extra(order_by=...)` warns \"extra(order_by) is deprecated, use order_by(<members>) instead.\", with members joined by \", \": a model field name is rendered as its repr() (keeping a leading \"-\", e.g. 'second' or '-second'); anything else (a `table.column` reference or raw SQL) as `RawSQL(<sql>, ())` with `.desc()` appended when it had a leading \"-\". Example: `order_by=[\"extra_regress_testobject.first\", \"random()\", \"second\", \"-extra_regress_testobject.first\", \"-random()\", \"-second\"]` -> \"extra(order_by) is deprecated, use order_by(RawSQL('extra_regress_testobject.first', ()), RawSQL('random()', ()), 'second', RawSQL('extra_regress_testobject.first', ()).desc(), RawSQL('random()', ()).desc(), '-second') instead.\"\n- Using the same alias in `extra(select=...)` and `annotate()` raises `FieldError`: extra() then annotate() -> \"Bad argument to annotate(): '<alias>' was already registered via extra().\"; annotate() then extra() -> \"Bad argument to extra(): '<alias>' was already registered via annotate().\" Reusing an alias across two `extra(select=...)` calls is still allowed (the later one wins).\n- Deprecated shims on `django.db.models.sql.Query`, each emitting `RemovedInDjango2029Warning`:\n  - `Query.extra` returns `{}`: \"sql.Query.extra is deprecated and returns an empty dict.\"\n  - `Query.extra_select` returns `{}`: \"sql.Query.extra_select is deprecated and returns an empty dict.\"\n  - `Query.extra_select_mask` returns `None`: \"sql.Query.extra_select_mask is deprecated and returns None.\"\n  - `Query.set_extra_mask(...)` does nothing: \"sql.Query.set_extra_mask is deprecated and is a noop.\"\n  - `Query.extra_order_by` returns `[]`: \"sql.Query.extra_order_by is deprecated and returns an empty list.\""
+}

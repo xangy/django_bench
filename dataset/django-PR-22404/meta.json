@@ -1,0 +1,73 @@
+{
+  "pr_number": 22404,
+  "pr_title": "Fixed #37578 -- Fixed timesince() and timeuntil() when the pivot falls in February of a leap year.",
+  "merged_at": "2026-12-11T09:54:40Z",
+  "merge_commit_sha": "6fa1a5a554c0d6e0c643604d2125376d181eea7c",
+  "landing_method": "rebase",
+  "landed_commits": [
+    "6fa1a5a554c0d6e0c643604d2125376d181eea7c"
+  ],
+  "ticket_refs": {
+    "fixed": [
+      37578
+    ],
+    "refs": []
+  },
+  "ticket_ref_type": "fixed",
+  "files": {
+    "code": [
+      "django/utils/timesince.py"
+    ],
+    "tests": [
+      "tests/utils_tests/test_timesince.py"
+    ],
+    "docs_excluded_from_patch": []
+  },
+  "collected_at": "2026-12-17T09:14:34+00:00",
+  "validation": {
+    "validated_at": "2026-12-17T15:37:11+00:00",
+    "database": "sqlite",
+    "test_labels": [
+      "utils_tests.test_timesince"
+    ],
+    "image": "localhost/django-bench:3.12.16-slim-trixie-2026-11-23-a8195e57f6-hb3a985",
+    "run_seconds": {
+      "before": 2.1,
+      "after": 2.0,
+      "after2": 1.8
+    },
+    "counts": {
+      "before": {
+        "PASSED": 38,
+        "FAILED": 2
+      },
+      "after": {
+        "PASSED": 40
+      },
+      "after2": {
+        "PASSED": 40
+      }
+    },
+    "before_load_errors": [],
+    "after_load_errors": [],
+    "pass_to_fail": [],
+    "flaky": [],
+    "new_interfaces": [],
+    "asserted_messages": [],
+    "before_missing_names": [],
+    "interface_dependent": false,
+    "status": "valid",
+    "num_fail_to_pass": 2,
+    "num_pass_to_pass": 38
+  },
+  "trac_ticket": {
+    "id": "37578",
+    "summary": "timesince() counts an extra day when a calendar month ends on February 29",
+    "type": "Bug",
+    "component": "Utilities",
+    "status": "closed",
+    "resolution": "fixed",
+    "version": "dev",
+    "fetched_at": "2026-12-17T09:48:27+00:00"
+  }
+}

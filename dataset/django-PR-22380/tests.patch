@@ -1,0 +1,108 @@
+diff --git a/tests/backends/tests.py b/tests/backends/tests.py
+index d53cfa5136..fdd9bde630 100644
+--- a/tests/backends/tests.py
++++ b/tests/backends/tests.py
+@@ -390,6 +390,53 @@ class BackendTestCase(TransactionTestCase):
+             self.create_squares(args, "pyformat", multiple=True)
+         self.assertEqual(Square.objects.count(), 9)
+ 
++    def test_cursor_executemany_mixed_length_strings(self):
++        qn = connection.ops.quote_name
++        opts = Post._meta
++        small_text = "s" * 3500
++        large_text = "L" * 4199
++        rows = [
++            ["small", small_text],
++            ["large", large_text],
++        ]
++        with connection.cursor() as cursor:
++            cursor.executemany(
++                "INSERT INTO %s (%s, %s) VALUES (%%s, %%s)"
++                % (
++                    qn(connection.introspection.identifier_converter(opts.db_table)),
++                    qn(opts.get_field("name").column),
++                    qn(opts.get_field("text").column),
++                ),
++                rows,
++            )
++        self.assertCountEqual(
++            Post.objects.values_list("name", flat=True), ["small", "large"]
++        )
++
++    @skipUnlessDBFeature("supports_paramstyle_pyformat")
++    def test_cursor_executemany_mixed_length_strings_pyformat(self):
++        qn = connection.ops.quote_name
++        opts = Post._meta
++        small_text = "s" * 3500
++        large_text = "L" * 4199
++        rows = [
++            {"name": "small", "text": small_text},
++            {"name": "large", "text": large_text},
++        ]
++        with connection.cursor() as cursor:
++            cursor.executemany(
++                "INSERT INTO %s (%s, %s) VALUES (%%(name)s, %%(text)s)"
++                % (
++                    qn(connection.introspection.identifier_converter(opts.db_table)),
++                    qn(opts.get_field("name").column),
++                    qn(opts.get_field("text").column),
++                ),
++                rows,
++            )
++        self.assertCountEqual(
++            Post.objects.values_list("name", flat=True), ["small", "large"]
++        )
++
+     def test_unicode_fetches(self):
+         # fetchone, fetchmany, fetchall return strings as Unicode objects.
+         qn = connection.ops.quote_name
+diff --git a/tests/model_fields/test_jsonfield.py b/tests/model_fields/test_jsonfield.py
+index c44f84ae72..4c5a92a1fd 100644
+--- a/tests/model_fields/test_jsonfield.py
++++ b/tests/model_fields/test_jsonfield.py
+@@ -321,6 +321,11 @@ class TestSaveLoad(TestCase):
+         obj.refresh_from_db()
+         self.assertEqual(obj.value, value)
+ 
++    def test_bulk_create_long_and_short_values(self):
++        values = [{"a": "a" * 4001}, {"b": "b"}]
++        JSONModel.objects.bulk_create([JSONModel(value=value) for value in values])
++        self.assertCountEqual(JSONModel.objects.values_list("value", flat=True), values)
++
+     @skipUnlessDBFeature("supports_primitives_in_json_field")
+     def test_bulk_update_custom_get_prep_value(self):
+         obj = CustomSerializationJSONModel.objects.create(json_field={"version": "1"})
+diff --git a/tests/queries/test_bulk_update.py b/tests/queries/test_bulk_update.py
+index a9025bddcc..f0fcbcd0a8 100644
+--- a/tests/queries/test_bulk_update.py
++++ b/tests/queries/test_bulk_update.py
+@@ -300,6 +300,29 @@ class BulkUpdateTests(TestCase):
+             JSONFieldNullable.objects.filter(json_field__has_key="c"), objs
+         )
+ 
++    def test_long_and_short_text(self):
++        long = Paragraph.objects.create(text="x")
++        short = Paragraph.objects.create(text="x")
++        long.text = "a" * 4001
++        short.text = "b"
++        Paragraph.objects.bulk_update([long, short], ["text"])
++        long.refresh_from_db()
++        short.refresh_from_db()
++        self.assertEqual(long.text, "a" * 4001)
++        self.assertEqual(short.text, "b")
++
++    @skipUnlessDBFeature("supports_json_field")
++    def test_json_field_long_and_short_values(self):
++        long = JSONFieldNullable.objects.create(json_field={})
++        short = JSONFieldNullable.objects.create(json_field={})
++        long.json_field = {"a": "a" * 4001}
++        short.json_field = {"b": "b"}
++        JSONFieldNullable.objects.bulk_update([long, short], ["json_field"])
++        long.refresh_from_db()
++        short.refresh_from_db()
++        self.assertEqual(long.json_field, {"a": "a" * 4001})
++        self.assertEqual(short.json_field, {"b": "b"})
++
+     @skipUnlessDBFeature("supports_json_field")
+     def test_json_field_sql_null(self):
+         obj = JSONFieldNullable.objects.create(json_field={})

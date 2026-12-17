@@ -1,0 +1,119 @@
+{
+  "summary": {
+    "since": "2026-09-17T00:00:00+00:00",
+    "accepted": 20,
+    "already_present": 0,
+    "skipped": 13,
+    "errors": 0,
+    "skip_reasons": {
+      "no_code_no_tests": 8,
+      "no_source_changes": 3,
+      "no_test_changes": 2
+    }
+  },
+  "since": "2026-09-17T00:00:00+00:00",
+  "accepted": [
+    22409,
+    22404,
+    22258,
+    22040,
+    22427,
+    22348,
+    21194,
+    22262,
+    22370,
+    22410,
+    16681,
+    21869,
+    21127,
+    21851,
+    22350,
+    22326,
+    22331,
+    22133,
+    22384,
+    22380
+  ],
+  "already_present": [],
+  "skipped": [
+    {
+      "pr": 22452,
+      "reason": "no_code_no_tests",
+      "detail": "",
+      "title": "Fixed outdated PostgreSQL setting name in docs."
+    },
+    {
+      "pr": 22464,
+      "reason": "no_source_changes",
+      "detail": "",
+      "title": "Refs #37255 -- Added a pragma in test_sqlite to reverse unordered selects."
+    },
+    {
+      "pr": 22467,
+      "reason": "no_code_no_tests",
+      "detail": "",
+      "title": "Updated asgiref dependency."
+    },
+    {
+      "pr": 22413,
+      "reason": "no_code_no_tests",
+      "detail": "",
+      "title": "Fixed #37565 -- Standardized doc bullet lists to use '*' instead of '-'."
+    },
+    {
+      "pr": 22462,
+      "reason": "no_test_changes",
+      "detail": "",
+      "title": "Refs #37608 -- Skipped some live server tests on Oracle RAC."
+    },
+    {
+      "pr": 22443,
+      "reason": "no_code_no_tests",
+      "detail": "",
+      "title": "Refs #37600 -- Documented installation of documentation requirements."
+    },
+    {
+      "pr": 22421,
+      "reason": "no_code_no_tests",
+      "detail": "",
+      "title": "Adjusted docs linter to cope with sphinx-lint 1.1.0."
+    },
+    {
+      "pr": 22422,
+      "reason": "no_source_changes",
+      "detail": "",
+      "title": "Revealed tracebacks in servers.LiveServerBase tests."
+    },
+    {
+      "pr": 22417,
+      "reason": "no_code_no_tests",
+      "detail": "",
+      "title": "Fixed #37590 -- Removed outdated timedelta mention from Task.run_after docs."
+    },
+    {
+      "pr": 22414,
+      "reason": "no_source_changes",
+      "detail": "",
+      "title": "Refs #37372 -- Adjusted Lookup bilateral batch handling test."
+    },
+    {
+      "pr": 22394,
+      "reason": "no_code_no_tests",
+      "detail": "",
+      "title": "Refs #36022 -- Used the django-admin alias in release verification script."
+    },
+    {
+      "pr": 21462,
+      "reason": "no_code_no_tests",
+      "detail": "",
+      "title": "Fixed #17752 -- Updated serialization docs with overall intent and multi-table inheritance usage."
+    },
+    {
+      "pr": 22385,
+      "reason": "no_test_changes",
+      "detail": "",
+      "title": "Added PostgreSQL 19 to GitHub action builds."
+    }
+  ],
+  "errors": []
+}

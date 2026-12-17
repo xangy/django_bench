@@ -1,0 +1,20 @@
+[project]
+name = "django-bench"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+django-bench = "django_bench:main"
+django-bench-validate = "django_bench.validate:main"
+django-bench-problems = "django_bench.problems:main"
+django-bench-export = "django_bench.export:main"
+
+[build-system]
+requires = ["uv_build>=0.13.16,<0.14.0"]
+build-backend = "uv_build"
